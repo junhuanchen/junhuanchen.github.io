@@ -42,7 +42,7 @@
 <li>支持 <b>两台设备本地双人同玩</b>：一台运行游戏，另一台加入同一场游戏，各用自己的操作位置。</li>
 <li>配套网页工作台可把 <b>MIDI 音乐、图片、GIF</b> 转成卡带内容，也可上传/整理卡带。</li>
 </ul>
-<div class="note warn">PixelToy 基于 ESP32‑S3 与自研固件，围绕 PICO-8 风格卡带构建，<b>不是官方 PICO-8 产品</b>，不保证所有卡带完全一致运行。</div>
+<div class="note warn">PixelToy 使用自研固件，围绕 PICO-8 风格卡带构建，<b>不是官方 PICO-8 产品</b>，不保证所有卡带完全一致运行。</div>
 
 <h2>2 · 正面结构</h2>
 <figure><div class="card">
@@ -100,12 +100,12 @@
   </g>
   <g font-family="system-ui">
     <rect x="190" y="150" width="150" height="64" rx="8" fill="#0f2d2a" stroke="#6ee7b7"/>
-    <text x="265" y="178" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700">ESP32-S3</text>
+    <text x="265" y="178" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700">主控</text>
     <text x="265" y="196" text-anchor="middle" fill="#cbd5e1" font-size="9">固件 · PICO-8 引擎 · 外设驱动</text>
 
-    <rect x="20" y="30" width="150" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="95" y="49" text-anchor="middle" fill="#6ee7b7" font-size="11">显示 · ST7789</text><text x="95" y="64" text-anchor="middle" fill="#94a3b8" font-size="9">240×296 · 视口128×128</text>
-    <rect x="200" y="20" width="170" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="285" y="39" text-anchor="middle" fill="#6ee7b7" font-size="11">输入协处理器</text><text x="285" y="54" text-anchor="middle" fill="#94a3b8" font-size="9">摇杆 · 四键 · 滚轮 · 蜂鸣</text>
-    <rect x="370" y="45" width="105" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="422" y="64" text-anchor="middle" fill="#6ee7b7" font-size="11">六轴 IMU</text><text x="422" y="79" text-anchor="middle" fill="#94a3b8" font-size="9">SC7U22TH</text>
+    <rect x="20" y="30" width="150" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="95" y="49" text-anchor="middle" fill="#6ee7b7" font-size="11">彩色显示屏</text><text x="95" y="64" text-anchor="middle" fill="#94a3b8" font-size="9">128×128 游戏视口</text>
+    <rect x="200" y="20" width="170" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="285" y="39" text-anchor="middle" fill="#6ee7b7" font-size="11">输入协处理器</text><text x="285" y="54" text-anchor="middle" fill="#94a3b8" font-size="9">摇杆 · 四键 · 滚轮</text>
+    <rect x="370" y="45" width="105" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="422" y="64" text-anchor="middle" fill="#6ee7b7" font-size="11">六轴 IMU</text><text x="422" y="79" text-anchor="middle" fill="#94a3b8" font-size="9">体感 · 姿态检测</text>
     <rect x="20" y="155" width="140" height="50" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="90" y="176" text-anchor="middle" fill="#6ee7b7" font-size="11">USB-C 供电 / 充电</text><text x="90" y="191" text-anchor="middle" fill="#94a3b8" font-size="9">锂电充电 + 升压</text>
     <rect x="330" y="250" width="145" height="48" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="402" y="270" text-anchor="middle" fill="#6ee7b7" font-size="11">扬声器 / 麦克风</text><text x="402" y="285" text-anchor="middle" fill="#94a3b8" font-size="9">外放 · 录音输入</text>
     <rect x="20" y="250" width="145" height="48" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="92" y="270" text-anchor="middle" fill="#6ee7b7" font-size="11">microSD</text><text x="92" y="285" text-anchor="middle" fill="#94a3b8" font-size="9">内容 / 资源存储</text>
@@ -114,14 +114,14 @@
 </div></figure>
 
 <table>
-<tr><th>部件</th><th>型号 / 规格</th><th>说明</th></tr>
-<tr><td>主控制器</td><td>ESP32-S3</td><td>运行固件与 PICO-8 引擎；驱动显示、音频、IMU、存储。</td></tr>
-<tr><td>显示</td><td>ST7789，240×296</td><td>游戏画面按 128×128 视口缩放。</td></tr>
-<tr><td>操控输入</td><td>摇杆 + 四键 + 滚轮 + 电源/菜单</td><td>摇杆控制方向；A/B/X/Y 四枚动作键；滚轮上下；机身顶部电源键与菜单键。</td></tr>
-<tr><td>六轴 IMU</td><td>SC7U22TH（Silan）</td><td>I2C，用于体感/姿态类玩法。</td></tr>
-<tr><td>音频</td><td>扬声器 + 麦克风</td><td>扬声器外放音乐/音效；麦克风用于录音，可作游戏输入。</td></tr>
-<tr><td>电源</td><td>USB-C + 锂电充电 + 升压</td><td>可外接锂电，USB-C 充电与供电。</td></tr>
-<tr><td>存储</td><td>microSD</td><td>扩展内容/资源存储。</td></tr>
+<tr><th>部件</th><th>说明</th></tr>
+<tr><td>主控</td><td>运行固件与 PICO-8 引擎；驱动显示、音频、IMU、存储。</td></tr>
+<tr><td>显示</td><td>彩色显示屏；游戏画面按 128×128 视口缩放。</td></tr>
+<tr><td>操控输入</td><td>摇杆控制方向；A/B/X/Y 四枚动作键；滚轮上下；机身顶部电源键与菜单键。</td></tr>
+<tr><td>六轴 IMU</td><td>体感/姿态类玩法输入。</td></tr>
+<tr><td>音频</td><td>扬声器外放音乐/音效；麦克风用于录音，可作游戏输入。</td></tr>
+<tr><td>电源</td><td>可外接锂电，USB-C 充电与供电。</td></tr>
+<tr><td>存储</td><td>microSD 扩展内容/资源存储。</td></tr>
 </table>
 
 <h2>4 · 两台设备联机</h2>
