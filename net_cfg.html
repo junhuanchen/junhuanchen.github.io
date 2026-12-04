@@ -70,6 +70,7 @@
     .pico8-links { margin: 8px 0 10px; padding: 0; list-style: none; }
     .pico8-links a { width: auto; margin: 6px 0 0; padding: 10px 12px;
       text-align: left; font-size: 14px; }
+    .pico8-links a.manual-link { background: transparent; border-color: #6ee7b7; color: #6ee7b7; }
     .home-guide small { display: block; margin-top: 4px; }
     .ai-template-row { display: grid; grid-template-columns: 1fr auto; gap: 8px;
       align-items: center; margin: 6px 0; }
@@ -1002,7 +1003,7 @@
       <div class="section-body">
         <p class="home-action-hint" data-i18n="pico8Intro"></p>
         <ul class="pico8-links">
-          <li><a href="manual.html"><strong>PixelToy 产品说明书 · Manual</strong></a></li>
+          <li><a class="manual-link" href="manual.html"><strong>PixelToy 产品说明书 · Manual</strong></a></li>
           <li><a href="https://www.lexaloffle.com/pico-8.php" target="_blank" rel="noopener noreferrer" data-i18n="pico8OfficialSite"></a></li>
           <li><a href="https://www.pico-8-edu.com/" target="_blank" rel="noopener noreferrer" data-i18n="pico8Online"></a></li>
           <li><a href="https://www.lexaloffle.com/dl/docs/pico-8_manual.html" target="_blank" rel="noopener noreferrer" data-i18n="pico8ApiDocs"></a></li>
@@ -1010,35 +1011,11 @@
         <small data-i18n="pico8Note"></small>
         <section class="maker-note">
           <h3 data-i18n="makerNoteHeading"></h3>
-          <p class="maker-note-copy"><span data-i18n="makerNoteLead"></span><a href="https://github.com/DavidVentura/PicoPico" target="_blank" rel="noopener noreferrer"><strong>DavidVentura</strong></a><span data-i18n="makerNoteTail"></span></p>
+          <p class="maker-note-copy"><span data-i18n="makerNoteLead"></span><span data-i18n="makerNoteTail"></span></p>
         </section>
       </div>
     </details>
-    <details id="home-faq" class="home-section home-guide">
-      <summary data-i18n="commonFaqTitle"></summary>
-      <div class="section-body">
-        <h3 data-i18n="hardwareControlsHeading"></h3>
-        <p class="home-action-hint" data-i18n="hardwareControlsIntro"></p>
-        <h3 data-i18n="physicalButtonsHeading"></h3>
-        <ul>
-          <li data-i18n="physicalGameButtons"></li>
-          <li data-i18n="bootButtonActions"></li>
-        </ul>
-        <h3 data-i18n="pairingHeading"></h3>
-        <ol>
-          <li data-i18n="pairingStepOne"></li>
-          <li data-i18n="pairingStepTwo"></li>
-        </ol>
-        <h3 data-i18n="screenStatusHeading"></h3>
-        <ul>
-          <li data-i18n="provisionScreenStatus"></li>
-          <li data-i18n="pairingScreenStatus"></li>
-        </ul>
-      </div>
-    </details>
     <p class="home-contact">
-      <span><span data-i18n="contactLabel"></span>：
-        <span data-i18n="contactQQ"></span> · <span data-i18n="contactWechat"></span></span>
       <span class="home-version"><span data-i18n="webUpdatedAt"></span>
         <time datetime="2026-09-15T15:31:50+08:00">2026-09-15 15:31</time></span>
     </p>
@@ -2955,18 +2932,6 @@ end`;
       homeDeviceSeenDays: '{count} 天前',
       setupOnHomeHeading: '首次使用：三步开始',
       homeActionHint: '按下面的步骤完成首次使用，连接成功后即可运行卡带。',
-      commonFaqTitle: '常见问题 FAQ',
-      hardwareControlsHeading: '按键交互说明',
-      hardwareControlsIntro: '这里介绍机身实体按键，以及按键操作后屏幕会显示什么。',
-      physicalButtonsHeading: '游戏按键',
-      physicalGameButtons: '左右键控制向左、向右；A、B 执行当前卡带定义的操作。',
-      bootButtonActions: 'BOOT 键：双击切换模式，三击进入配网；长按约 2.5 秒关机。联网模式下首次双击进入 P1 HOST，之后依次切换到 P2 CLIENT、OFFLINE，再回到 P1 HOST。配网界面单击会退出并重启到联网模式。切换后的屏幕会短暂显示 MODE 和当前模式。',
-      pairingHeading: '本地双人',
-      pairingStepOne: '用两台设备分别切换到 P1 HOST 和 P2 CLIENT：反复双击 BOOT，直到屏幕短暂显示目标角色；每次切换后设备都会重启。从联网模式开始时，首次双击进入 P1 HOST。',
-      pairingStepTwo: '在 P1 HOST 上运行支持双人的卡带。P2 CLIENT 连接后会显示同一画面，第二位玩家用 P2 设备的左右键和 A、B 操作。无需路由器或互联网。',
-      screenStatusHeading: '屏幕状态怎么看',
-      provisionScreenStatus: '三击后短暂显示 PROVISION / ONLINE，随后显示二维码与 PROVISION / WAITING。播放配网声音时会显示 AUDIO / RECEIVING、CONFIG / RECEIVED、WIFI / CONNECTING；成功显示 WIFI / CONNECTED。失败时显示 CONNECT / FAILED、AUDIO / TIMEOUT 或 AUDIO CRC / FAILED，之后回到 WAITING，可重试。',
-      pairingScreenStatus: '切换模式时会显示 MODE / OFFLINE、MODE / P1 HOST 或 MODE / P2 CLIENT。P2 启动后先显示 P2 CLIENT / CONNECTING，再显示 WAIT P1；连上 P1 后切换为游戏画面。',
       quickStartWifiTitle: '连接 Wi‑Fi',
       quickStartWifiBody: '填写下方 Wi‑Fi 名称和密码，播放配网声音。',
       quickStartDeviceTitle: '连接设备',
@@ -2975,17 +2940,14 @@ end`;
       quickStartRunBody: '选择一个卡带，点击运行。',
       ssidLabel: 'Wi‑Fi 名称', passwordLabel: 'Wi‑Fi 密码', showPassword: '显示', hidePassword: '隐藏',
       homeGuideTitle: '什么是 PICO‑8？',
-      pico8Intro: 'PICO‑8 是一款复古风像素“幻想主机”：自带 128×128 屏幕与 16 色调色板，使用 Lua 编写游戏，单文件即一个卡带。PicoPico 兼容 PICO‑8 卡带，可以直接在设备上运行社区创作或自行制作的卡带。',
+      pico8Intro: 'PICO‑8 是一款复古风像素“幻想主机”：自带 128×128 屏幕与 16 色调色板，使用 Lua 编写游戏，单文件即一个卡带。PixelToy 兼容 PICO‑8 卡带，可以直接在设备上运行社区创作或自行制作的卡带。',
       pico8OfficialSite: 'PICO‑8 官方首页',
       pico8Online: '在线虚拟机（PICO‑8 Edu）',
       pico8ApiDocs: '开发 API 文档（官方 Manual）',
-      pico8Note: '提示：Cart 运行效果取决于 PICO‑8 版本特性，个别较新 API 可能与 PicoPico 当前实现存在差异。',
+      pico8Note: '提示：Cart 运行效果取决于官方 PICO‑8 版本特性，遇到无法运行的情况直接反馈到 企鹅群：795572063，或 微信 junhuanchen。',
       makerNoteHeading: '作者的话',
-      makerNoteLead: '这款幻想主机，是我在一段闲暇时光里制作的「赛博积木」。它基于开源项目 PicoPico（作者 ',
-      makerNoteTail: '），并在 AI 的帮助下不断迭代。做它的初衷很简单：用 AI 创作自己想玩的卡带，顺手再做些像素音乐和动态壁纸，分享给朋友们一起体验；或把它摆在桌前，重温一下记忆里的画面与声响。',
-      contactLabel: '交流渠道',
-      contactQQ: 'QQ 群：795572063',
-      contactWechat: '微信：junhuanchen',
+      makerNoteLead: '这款幻想主机，是我在一段闲暇时光里制作的「赛博积木」。',
+      makerNoteTail: '做它的初衷很简单：用 AI 创作自己想玩的卡带，顺手再做些像素音乐和动态壁纸，分享给朋友们一起体验；或把它摆在桌前，重温一下记忆里的画面与声响。',
       webUpdatedAt: '更新于',
       openManageDevice: '进入设备与内容', retrySetup: '重新连接',
       connNoDevice: '尚未连接设备',
@@ -3068,7 +3030,7 @@ end`;
       controllerFailed: '控制器连接失败：{error}',
       midiHeading: '音乐卡带生成', loadBuiltinMidi: '载入示例 MIDI《简单爱》',
       midiFileLabel: 'MIDI 文件（可多选，最多 64 首）',
-      midiIntro: 'MIDI 是“乐器数字接口”，记录音符而非音频，文件极小。PicoPico 会把 MIDI 转换成语芯片自带的复古 8‑bit 音色，播放出干净的芯片音乐。',
+      midiIntro: 'MIDI 是“乐器数字接口”，记录音符而非音频，文件极小。工作台会把 MIDI 转换成芯片自带的复古 8‑bit 音色，播放出干净的芯片音乐。',
       midiCoverLabel: '专辑封面（可选，将裁剪为 128×128）', midiSpeedLabel: '初始速度',
       midiVolumeLabel: '初始音量', midiMoreSettings: '更多播放设置',
       midiPlayModeLabel: '播放模式', midiPlayLoop: '整张循环', midiPlayOnce: '播放一遍',
@@ -3141,7 +3103,7 @@ end`;
       pasteKindLua: 'Lua 代码',
       pasteKindCart: '完整 Cart',
       imageCartHeading: '图片转壁纸卡带',
-      imageCartHint: '把图片变成一张 128×128 的 64 色像素卡带：自动提取 64 色调色板并做 RLE 压缩；PicoPico 全色显示，官方 PICO-8 自动回退 16 色。',
+      imageCartHint: '把图片变成一张 128×128 的 64 色像素卡带：自动提取 64 色调色板并做 RLE 压缩；设备显示全部 64 色，在 PICO-8 环境中自动回退 16 色。',
       imageCartLabel: '选择图片（PNG/JPG/WebP/GIF 首帧）',
       downloadImageCart: '下载 .p8',
       pushImageCart: '推送到设备',
@@ -3199,18 +3161,6 @@ end`;
       homeDeviceSeenDays: '{count} day(s) ago',
       setupOnHomeHeading: 'Get started in 3 steps',
       homeActionHint: 'Follow the steps below to get started, then run a Cart once connected.',
-      commonFaqTitle: 'Frequently asked questions',
-      hardwareControlsHeading: 'Button interaction guide',
-      hardwareControlsIntro: 'This guide covers the physical buttons and the screen messages they trigger.',
-      physicalButtonsHeading: 'Game buttons',
-      physicalGameButtons: 'Left and right move in those directions; A and B perform the actions defined by the current Cart.',
-      bootButtonActions: 'BOOT: double-click to cycle modes, triple-click to enter setup, or hold for about 2.5 seconds to power off. From online mode, the first double-click selects P1 HOST; further double-clicks cycle through P2 CLIENT, OFFLINE, then P1 HOST. On the setup screen, a single click exits and restarts in online mode. After a mode change, the screen briefly shows MODE and the selected mode.',
-      pairingHeading: 'Local two-player play',
-      pairingStepOne: 'Set one device to P1 HOST and the other to P2 CLIENT: keep double-clicking BOOT until the screen briefly shows the desired role. The device restarts after each change. From online mode, the first double-click selects P1 HOST.',
-      pairingStepTwo: 'Run a two-player Cart on P1 HOST. Once connected, P2 CLIENT mirrors its screen; the second player uses the left/right and A/B buttons on the P2 device. No router or internet connection is needed.',
-      screenStatusHeading: 'Reading the screen',
-      provisionScreenStatus: 'After three clicks, the screen briefly shows PROVISION / ONLINE, then a QR code with PROVISION / WAITING. During audio setup it shows AUDIO / RECEIVING, CONFIG / RECEIVED, and WIFI / CONNECTING; success shows WIFI / CONNECTED. Errors show CONNECT / FAILED, AUDIO / TIMEOUT, or AUDIO CRC / FAILED, then return to WAITING for another try.',
-      pairingScreenStatus: 'When changing modes, the screen shows MODE / OFFLINE, MODE / P1 HOST, or MODE / P2 CLIENT. P2 starts with P2 CLIENT / CONNECTING, then WAIT P1; after connecting, it switches to the game screen.',
       quickStartWifiTitle: 'Connect to Wi-Fi',
       quickStartWifiBody: 'Enter the Wi-Fi name and password below, then play the setup sound.',
       quickStartDeviceTitle: 'Connect your device',
@@ -3219,17 +3169,14 @@ end`;
       quickStartRunBody: 'Choose a Cart and select Run.',
       ssidLabel: 'Wi‑Fi name', passwordLabel: 'Wi‑Fi password', showPassword: 'Show', hidePassword: 'Hide',
       homeGuideTitle: 'What is PICO‑8?',
-      pico8Intro: 'PICO‑8 is a retro-style “fantasy console”: a 128×128 screen, a 16-color palette, Lua-based game coding, and one file per Cart. PicoPico is compatible with PICO‑8 Carts, so community-made or your own Carts can run directly on the device.',
+      pico8Intro: 'PICO‑8 is a retro-style “fantasy console”: a 128×128 screen, a 16-color palette, Lua-based game coding, and one file per Cart. PixelToy is compatible with PICO‑8 Carts, so community-made or your own Carts can run directly on the device.',
       pico8OfficialSite: 'Official PICO‑8 site',
       pico8Online: 'Online player (PICO‑8 Edu)',
       pico8ApiDocs: 'Developer API docs (official manual)',
-      pico8Note: 'Note: Cart behavior depends on PICO‑8 version features; some newer APIs may not match the current PicoPico implementation.',
+      pico8Note: 'Note: Cart behavior depends on official PICO-8 version features; if a Cart does not run, report it to QQ group 795572063 or WeChat junhuanchen.',
       makerNoteHeading: 'A note from the maker',
-      makerNoteLead: 'I made this fantasy console as a “cyber brick” in my spare time. It is based on the open-source PicoPico project by ',
-      makerNoteTail: ', and I continue to iterate on it with help from AI. The idea is simple: use AI to create the Carts I want to play, make pixel music and animated wallpapers, and share them with friends—or keep it on my desk and revisit familiar images and sounds.',
-      contactLabel: 'Contact',
-      contactQQ: 'QQ group: 795572063',
-      contactWechat: 'WeChat: junhuanchen',
+      makerNoteLead: 'I made this fantasy console as a “cyber brick” in my spare time.',
+      makerNoteTail: 'The idea is simple: use AI to create the Carts I want to play, make pixel music and animated wallpapers, and share them with friends—or keep it on my desk and revisit familiar images and sounds.',
       webUpdatedAt: 'Updated',
       openManageDevice: 'Open Device & content', retrySetup: 'Reconnect',
       connNoDevice: 'No device connected',
@@ -3313,7 +3260,7 @@ end`;
       controllerFailed: 'Controller connection failed: {error}',
       midiHeading: 'Music Cart', loadBuiltinMidi: 'Load MIDI sample “Simple Love”',
       midiFileLabel: 'MIDI files (select up to 64)',
-      midiIntro: 'MIDI is a “musical instrument digital interface”: it stores notes, not audio, so files stay tiny. PicoPico turns MIDI into the chip’s retro 8‑bit voices for clean chiptune playback.',
+      midiIntro: 'MIDI is a “musical instrument digital interface”: it stores notes, not audio, so files stay tiny. The studio turns MIDI into the chip’s retro 8‑bit voices for clean chiptune playback.',
       midiCoverLabel: 'Album cover (optional, cropped to 128×128)', midiSpeedLabel: 'Initial speed',
       midiVolumeLabel: 'Initial volume', midiMoreSettings: 'More playback settings',
       midiPlayModeLabel: 'Playback mode', midiPlayLoop: 'Loop album', midiPlayOnce: 'Play once',
@@ -3386,7 +3333,7 @@ end`;
       pasteKindLua: 'Lua source',
       pasteKindCart: 'Full Cart',
       imageCartHeading: 'Image to wallpaper Cart',
-      imageCartHint: 'Turn an image into a 128×128, 64-colour pixel Cart: a palette is extracted automatically and RLE-compressed locally. PicoPico shows all 64 colours; official PICO-8 falls back to 16 colours.',
+      imageCartHint: 'Turn an image into a 128×128, 64-colour pixel Cart: a palette is extracted automatically and RLE-compressed locally. The device shows all 64 colours; other places PICO-8 games run fall back to 16 colours.',
       imageCartLabel: 'Choose an image (PNG/JPG/WebP/GIF first frame)',
       downloadImageCart: 'Download .p8',
       pushImageCart: 'Push to device',
