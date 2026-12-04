@@ -11,6 +11,9 @@
   .bar { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px; padding:12px 16px; background:#172238; border-bottom:1px solid #52617a; }
   .bar a { color:#6ee7b7; text-decoration:none; font-weight:600; }
   .bar .title { font-weight:800; }
+  .language { display:flex; gap:8px; margin-left:auto; }
+  .language button { width:auto; margin:0; padding:7px 10px; background:transparent; color:#eef2ff; border:1px solid #52617a; border-radius:10px; font-size:14px; cursor:pointer; }
+  .language button[aria-pressed="true"] { background:#6ee7b7; color:#08251d; }
   .wrap { max-width:820px; margin:0 auto; padding:0 16px; }
   h1 { font-size:26px; margin:26px 0 4px; color:#6ee7b7; letter-spacing:-.02em; }
   h2 { font-size:19px; margin:34px 0 10px; color:#eef2ff; border-left:4px solid #6ee7b7; padding-left:10px; }
@@ -30,21 +33,26 @@
 </style>
 </head>
 <body>
-<div class="bar"><a href="net_cfg.html">← 返回工作台</a><span class="title">PixelToy 说明书</span></div>
+<div class="bar"><a href="net_cfg.html" data-i18n="barBack">← 返回工作台</a><span class="title" data-i18n="barTitle">PixelToy 说明书</span>
+  <div class="language" role="group" aria-label="Language">
+    <button id="lang-zh" type="button" aria-pressed="true">中文</button>
+    <button id="lang-en" type="button" aria-pressed="false">English</button>
+  </div>
+</div>
 <div class="wrap">
 
 <h1>PixelToy</h1>
-<p class="lead">一台让人重新聚在一起玩的像素游戏机 · 深圳市语宙梵芯科技有限公司 · vansynx.cn</p>
+<p class="lead" data-i18n="lead">一台让人重新聚在一起玩的像素游戏机 · 深圳市语宙梵芯科技有限公司 · vansynx.cn</p>
 
-<h2>1 · 这是什么</h2>
+<h2 data-i18n="h2_1">1 · 这是什么</h2>
 <ul>
-<li>以 <b>卡带</b> 为单位切换玩法的小设备，运行 PICO-8 风格游戏；不同卡带带来不同规则与节奏。</li>
-<li>支持 <b>两台设备本地双人同玩</b>：一台运行游戏，另一台加入同一场游戏，各用自己的操作位置。</li>
-<li>配套网页工作台可把 <b>MIDI 音乐、图片、GIF</b> 转成卡带内容，也可上传/整理卡带。</li>
+<li data-i18n-html="li1">以 <b>卡带</b> 为单位切换玩法的小设备，运行 PICO-8 风格游戏；不同卡带带来不同规则与节奏。</li>
+<li data-i18n-html="li2">支持 <b>两台设备本地双人同玩</b>：一台运行游戏，另一台加入同一场游戏，各用自己的操作位置。</li>
+<li data-i18n-html="li3">配套网页工作台可把 <b>MIDI 音乐、图片、GIF</b> 转成卡带内容，也可上传/整理卡带。</li>
 </ul>
-<div class="note warn">PixelToy 使用自研固件，围绕 PICO-8 风格卡带构建，<b>不是官方 PICO-8 产品</b>，不保证所有卡带完全一致运行。</div>
+<div class="note warn" data-i18n-html="warn">PixelToy 使用自研固件，围绕 PICO-8 风格卡带构建，<b>不是官方 PICO-8 产品</b>，不保证所有卡带完全一致运行。</div>
 
-<h2>2 · 正面结构</h2>
+<h2 data-i18n="h2_2">2 · 正面结构</h2>
 <figure><div class="card">
 <svg viewBox="0 0 400 250" role="img" aria-label="正面结构示意图">
   <!-- gear-style scroll wheel embedded in the top edge: bottom buried in the body, only ~1/3 peeks out -->
@@ -71,15 +79,15 @@
     <line x1="40" y1="42" x2="144" y2="42"/>
     <line x1="360" y1="42" x2="263" y2="42"/>
   </g>
-  <text class="lbl" x="6" y="108">① 显示屏</text>
-  <text class="lbl" x="6" y="194">② 摇杆</text>
-  <text class="lbl" x="394" y="194" text-anchor="end">③ 四键 A/B/X/Y</text>
-  <text class="lbl" x="6" y="44">⑤ 电源键 · ⑥ 菜单键</text>
-  <text class="lbl" x="394" y="44" text-anchor="end">④ 滚轮（齿轮状）</text>
+  <text class="lbl" x="6" y="108" data-i18n="lbl_display">① 显示屏</text>
+  <text class="lbl" x="6" y="194" data-i18n="lbl_stick">② 摇杆</text>
+  <text class="lbl" x="394" y="194" text-anchor="end" data-i18n="lbl_abxy">③ 四键 A/B/X/Y</text>
+  <text class="lbl" x="6" y="44" data-i18n="lbl_pm">⑤ 电源键 · ⑥ 菜单键</text>
+  <text class="lbl" x="394" y="44" text-anchor="end" data-i18n="lbl_wheel">④ 滚轮（齿轮状）</text>
 </svg>
-</div><figcaption>顶部控制区：⑤ 电源键、⑥ 菜单键在顶边左侧，④ 滚轮（齿轮状，嵌在顶边、露出约三分之一）在顶边右侧。</figcaption></figure>
+</div><figcaption data-i18n="figcap_front">顶部控制区：⑤ 电源键、⑥ 菜单键在顶边左侧，④ 滚轮（齿轮状，嵌在顶边、露出约三分之一）在顶边右侧。</figcaption></figure>
 
-<h2>3 · 元器件与主控框图</h2>
+<h2 data-i18n="h2_3">3 · 元器件与主控框图</h2>
 <figure><div class="card">
 <svg viewBox="0 0 480 320" role="img" aria-label="系统框图">
   <g stroke="#6ee7b7" stroke-width="1.2" fill="none">
@@ -92,52 +100,152 @@
   </g>
   <g font-family="system-ui" fill="#64748b" font-size="9">
     <text x="178" y="118">SPI</text>
-    <text x="250" y="112">UART · 输入</text>
+    <text x="250" y="112" data-i18n="wire_uart">UART · 输入</text>
     <text x="378" y="130">I2C</text>
-    <text x="150" y="178">5V/充电</text>
-    <text x="360" y="234">音频</text>
+    <text x="150" y="178" data-i18n="wire_5v">5V/充电</text>
+    <text x="360" y="234" data-i18n="wire_audio">音频</text>
     <text x="150" y="242">SDIO</text>
   </g>
   <g font-family="system-ui">
     <rect x="190" y="150" width="150" height="64" rx="8" fill="#0f2d2a" stroke="#6ee7b7"/>
-    <text x="265" y="178" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700">主控</text>
-    <text x="265" y="196" text-anchor="middle" fill="#cbd5e1" font-size="9">固件 · PICO-8 引擎 · 外设驱动</text>
+    <text x="265" y="178" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700" data-i18n="blk_main">主控</text>
+    <text x="265" y="196" text-anchor="middle" fill="#cbd5e1" font-size="9" data-i18n="blk_main_sub">固件 · PICO-8 引擎 · 外设驱动</text>
 
-    <rect x="20" y="30" width="150" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="95" y="49" text-anchor="middle" fill="#6ee7b7" font-size="11">彩色显示屏</text><text x="95" y="64" text-anchor="middle" fill="#94a3b8" font-size="9">128×128 游戏视口</text>
-    <rect x="200" y="20" width="170" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="285" y="39" text-anchor="middle" fill="#6ee7b7" font-size="11">输入协处理器</text><text x="285" y="54" text-anchor="middle" fill="#94a3b8" font-size="9">摇杆 · 四键 · 滚轮</text>
-    <rect x="370" y="45" width="105" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="422" y="64" text-anchor="middle" fill="#6ee7b7" font-size="11">六轴 IMU</text><text x="422" y="79" text-anchor="middle" fill="#94a3b8" font-size="9">体感 · 姿态检测</text>
-    <rect x="20" y="155" width="140" height="50" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="90" y="176" text-anchor="middle" fill="#6ee7b7" font-size="11">USB-C 供电 / 充电</text><text x="90" y="191" text-anchor="middle" fill="#94a3b8" font-size="9">锂电充电 + 升压</text>
-    <rect x="330" y="250" width="145" height="48" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="402" y="270" text-anchor="middle" fill="#6ee7b7" font-size="11">扬声器 / 麦克风</text><text x="402" y="285" text-anchor="middle" fill="#94a3b8" font-size="9">外放 · 录音输入</text>
-    <rect x="20" y="250" width="145" height="48" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="92" y="270" text-anchor="middle" fill="#6ee7b7" font-size="11">microSD</text><text x="92" y="285" text-anchor="middle" fill="#94a3b8" font-size="9">内容 / 资源存储</text>
+    <rect x="20" y="30" width="150" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="95" y="49" text-anchor="middle" fill="#6ee7b7" font-size="11" data-i18n="blk_disp">彩色显示屏</text><text x="95" y="64" text-anchor="middle" fill="#94a3b8" font-size="9" data-i18n="blk_disp_sub">128×128 游戏视口</text>
+    <rect x="200" y="20" width="170" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="285" y="39" text-anchor="middle" fill="#6ee7b7" font-size="11" data-i18n="blk_input">输入外设</text><text x="285" y="54" text-anchor="middle" fill="#94a3b8" font-size="9" data-i18n="blk_input_sub">摇杆 · 四键 · 滚轮</text>
+    <rect x="370" y="45" width="105" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="422" y="64" text-anchor="middle" fill="#6ee7b7" font-size="11" data-i18n="blk_imu">六轴 IMU</text><text x="422" y="79" text-anchor="middle" fill="#94a3b8" font-size="9" data-i18n="blk_imu_sub">体感 · 姿态检测</text>
+    <rect x="20" y="155" width="140" height="50" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="90" y="176" text-anchor="middle" fill="#6ee7b7" font-size="11" data-i18n="blk_pwr">USB-C 供电 / 充电</text><text x="90" y="191" text-anchor="middle" fill="#94a3b8" font-size="9" data-i18n="blk_pwr_sub">锂电充电 + 升压</text>
+    <rect x="330" y="250" width="145" height="48" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="402" y="270" text-anchor="middle" fill="#6ee7b7" font-size="11" data-i18n="blk_aud">扬声器 / 麦克风</text><text x="402" y="285" text-anchor="middle" fill="#94a3b8" font-size="9" data-i18n="blk_aud_sub">外放 · 录音输入</text>
+    <rect x="20" y="250" width="145" height="48" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="92" y="270" text-anchor="middle" fill="#6ee7b7" font-size="11">microSD</text><text x="92" y="285" text-anchor="middle" fill="#94a3b8" font-size="9" data-i18n="blk_sd_sub">内容 / 资源存储</text>
   </g>
 </svg>
 </div></figure>
 
 <table>
-<tr><th>部件</th><th>说明</th></tr>
-<tr><td>主控</td><td>运行固件与 PICO-8 引擎；驱动显示、音频、IMU、存储。</td></tr>
-<tr><td>显示</td><td>彩色显示屏；游戏画面按 128×128 视口缩放。</td></tr>
-<tr><td>操控输入</td><td>摇杆控制方向；A/B/X/Y 四枚动作键；滚轮上下；机身顶部电源键与菜单键。</td></tr>
-<tr><td>六轴 IMU</td><td>体感/姿态类玩法输入。</td></tr>
-<tr><td>音频</td><td>扬声器外放音乐/音效；麦克风用于录音，可作游戏输入。</td></tr>
-<tr><td>电源</td><td>可外接锂电，USB-C 充电与供电。</td></tr>
-<tr><td>存储</td><td>microSD 扩展内容/资源存储。</td></tr>
+<tr><th data-i18n="th_part">部件</th><th data-i18n="th_desc">说明</th></tr>
+<tr><td data-i18n="t_main">主控</td><td data-i18n="t_main_d">运行固件与 PICO-8 引擎；驱动显示、音频、IMU、存储。</td></tr>
+<tr><td data-i18n="t_disp">显示</td><td data-i18n="t_disp_d">彩色显示屏；游戏画面按 128×128 视口缩放。</td></tr>
+<tr><td data-i18n="t_input">操控输入</td><td data-i18n="t_input_d">摇杆控制方向；A/B/X/Y 四枚动作键；滚轮上下；机身顶部电源键与菜单键。</td></tr>
+<tr><td data-i18n="t_imu">六轴 IMU</td><td data-i18n="t_imu_d">体感/姿态类玩法输入。</td></tr>
+<tr><td data-i18n="t_audio">音频</td><td data-i18n="t_audio_d">扬声器外放音乐/音效；麦克风用于录音，可作游戏输入。</td></tr>
+<tr><td data-i18n="t_power">电源</td><td data-i18n="t_power_d">可外接锂电，USB-C 充电与供电。</td></tr>
+<tr><td data-i18n="t_sd">存储</td><td data-i18n="t_sd_d">microSD 扩展内容/资源存储。</td></tr>
 </table>
 
-<h2>4 · 两台设备联机</h2>
-<p>一台运行游戏、另一台加入同一场游戏，各用自己的按键位置（游戏代码里以
-<code>btn(i, player)</code> 读取第二位玩家）。联机由设备建立，游戏只调用输入接口。</p>
+<h2 data-i18n="h2_4">4 · 两台设备联机</h2>
+<p data-i18n-html="p_duo">一台运行游戏、另一台加入同一场游戏，各用自己的按键位置（游戏代码里以 <code>btn(i, player)</code> 读取第二位玩家）。联机由设备建立，游戏只调用输入接口。</p>
 
-<h2>5 · 上手</h2>
+<h2 data-i18n="h2_5">5 · 上手</h2>
 <ol>
-<li>配网后打开随设备提供的 <a href="net_cfg.html">网页工作台</a>。</li>
-<li>选一个 <code>.p8</code> 卡带上传即可玩；或用工作台把 MIDI/图片/GIF 转成卡带。</li>
-<li>想自己做游戏：见开源仓库的模板与 API —— <a href="https://github.com/junhuanchen/pixeltoy-open">pixeltoy-open</a>。</li>
+<li data-i18n-html="step1">配网后打开随设备提供的 <a href="net_cfg.html">网页工作台</a>。</li>
+<li data-i18n-html="step2">选一个 <code>.p8</code> 卡带上传即可玩；或用工作台把 MIDI/图片/GIF 转成卡带。</li>
+<li data-i18n-html="step3">想自己做游戏：见开源仓库的模板与 API —— <a href="https://github.com/junhuanchen/pixeltoy-open">pixeltoy-open</a>。</li>
 </ol>
 
-<div class="foot">深圳市语宙梵芯科技有限公司 · <a href="https://vansynx.cn">vansynx.cn</a> ·
-开发者 <a href="https://github.com/junhuanchen">@junhuanchen</a> · 本页为纯矢量说明，无位图。</div>
+<div class="foot" data-i18n-html="foot">深圳市语宙梵芯科技有限公司 · <a href="https://vansynx.cn">vansynx.cn</a> · 开发者 <a href="https://github.com/junhuanchen">@junhuanchen</a> · 本页为纯矢量说明，无位图。</div>
 
 </div>
+<script>
+const MESSAGES = {
+  zh: {
+    pageTitle: 'PixelToy 产品说明书',
+    barBack: '← 返回工作台', barTitle: 'PixelToy 说明书',
+    lead: '一台让人重新聚在一起玩的像素游戏机 · 深圳市语宙梵芯科技有限公司 · vansynx.cn',
+    h2_1: '1 · 这是什么',
+    li1: '以 <b>卡带</b> 为单位切换玩法的小设备，运行 PICO-8 风格游戏；不同卡带带来不同规则与节奏。',
+    li2: '支持 <b>两台设备本地双人同玩</b>：一台运行游戏，另一台加入同一场游戏，各用自己的操作位置。',
+    li3: '配套网页工作台可把 <b>MIDI 音乐、图片、GIF</b> 转成卡带内容，也可上传/整理卡带。',
+    warn: 'PixelToy 使用自研固件，围绕 PICO-8 风格卡带构建，<b>不是官方 PICO-8 产品</b>，不保证所有卡带完全一致运行。',
+    h2_2: '2 · 正面结构',
+    lbl_display: '① 显示屏', lbl_stick: '② 摇杆', lbl_abxy: '③ 四键 A/B/X/Y',
+    lbl_pm: '⑤ 电源键 · ⑥ 菜单键', lbl_wheel: '④ 滚轮（齿轮状）',
+    figcap_front: '顶部控制区：⑤ 电源键、⑥ 菜单键在顶边左侧，④ 滚轮（齿轮状，嵌在顶边、露出约三分之一）在顶边右侧。',
+    h2_3: '3 · 元器件与主控框图',
+    wire_uart: 'UART · 输入', wire_5v: '5V/充电', wire_audio: '音频',
+    blk_main: '主控', blk_main_sub: '固件 · PICO-8 引擎 · 外设驱动',
+    blk_disp: '彩色显示屏', blk_disp_sub: '128×128 游戏视口',
+    blk_input: '输入外设', blk_input_sub: '摇杆 · 四键 · 滚轮',
+    blk_imu: '六轴 IMU', blk_imu_sub: '体感 · 姿态检测',
+    blk_pwr: 'USB-C 供电 / 充电', blk_pwr_sub: '锂电充电 + 升压',
+    blk_aud: '扬声器 / 麦克风', blk_aud_sub: '外放 · 录音输入',
+    blk_sd_sub: '内容 / 资源存储',
+    th_part: '部件', th_desc: '说明',
+    t_main: '主控', t_main_d: '运行固件与 PICO-8 引擎；驱动显示、音频、IMU、存储。',
+    t_disp: '显示', t_disp_d: '彩色显示屏；游戏画面按 128×128 视口缩放。',
+    t_input: '操控输入', t_input_d: '摇杆控制方向；A/B/X/Y 四枚动作键；滚轮上下；机身顶部电源键与菜单键。',
+    t_imu: '六轴 IMU', t_imu_d: '体感/姿态类玩法输入。',
+    t_audio: '音频', t_audio_d: '扬声器外放音乐/音效；麦克风用于录音，可作游戏输入。',
+    t_power: '电源', t_power_d: '可外接锂电，USB-C 充电与供电。',
+    t_sd: '存储', t_sd_d: 'microSD 扩展内容/资源存储。',
+    h2_4: '4 · 两台设备联机',
+    p_duo: '一台运行游戏、另一台加入同一场游戏，各用自己的按键位置（游戏代码里以 <code>btn(i, player)</code> 读取第二位玩家）。联机由设备建立，游戏只调用输入接口。',
+    h2_5: '5 · 上手',
+    step1: '配网后打开随设备提供的 <a href="net_cfg.html">网页工作台</a>。',
+    step2: '选一个 <code>.p8</code> 卡带上传即可玩；或用工作台把 MIDI/图片/GIF 转成卡带。',
+    step3: '想自己做游戏：见开源仓库的模板与 API —— <a href="https://github.com/junhuanchen/pixeltoy-open">pixeltoy-open</a>。',
+    foot: '深圳市语宙梵芯科技有限公司 · <a href="https://vansynx.cn">vansynx.cn</a> · 开发者 <a href="https://github.com/junhuanchen">@junhuanchen</a> · 本页为纯矢量说明，无位图。'
+  },
+  en: {
+    pageTitle: 'PixelToy Manual',
+    barBack: '← Back to studio', barTitle: 'PixelToy Manual',
+    lead: 'A pixel game console that brings people back together · Shenzhen Yuzhou Vansynx Technology Co., Ltd. · vansynx.cn',
+    h2_1: '1 · What it is',
+    li1: 'A small device that switches gameplay by <b>Cartridge</b>, running PICO-8 style games; each Cart brings its own rules and pace.',
+    li2: 'Supports <b>local two-player play on two devices</b>: one runs the game, the other joins the same session with its own controls.',
+    li3: 'The companion web studio turns <b>MIDI music, images, GIFs</b> into Cart content, and manages uploaded Carts.',
+    warn: 'PixelToy runs custom firmware around PICO-8 style Carts and is <b>not an official PICO-8 product</b>; full compatibility of every Cart is not guaranteed.',
+    h2_2: '2 · Front layout',
+    lbl_display: '① Display', lbl_stick: '② Joystick', lbl_abxy: '③ A/B/X/Y buttons',
+    lbl_pm: '⑤ Power · ⑥ Menu', lbl_wheel: '④ Scroll wheel',
+    figcap_front: 'Top-edge controls: ⑤ Power and ⑥ Menu keys at the left end; ④ the gear-style scroll wheel is embedded in the top edge (about one-third exposed) at the right end.',
+    h2_3: '3 · Components and block diagram',
+    wire_uart: 'UART · input', wire_5v: '5V/charge', wire_audio: 'audio',
+    blk_main: 'Main control', blk_main_sub: 'Firmware · PICO-8 engine · drivers',
+    blk_disp: 'Color display', blk_disp_sub: '128×128 game viewport',
+    blk_input: 'Input peripherals', blk_input_sub: 'Stick · 4 buttons · wheel',
+    blk_imu: '6-axis IMU', blk_imu_sub: 'Motion · posture',
+    blk_pwr: 'USB-C power / charge', blk_pwr_sub: 'Li-ion charge + boost',
+    blk_aud: 'Speaker / mic', blk_aud_sub: 'Audio out · mic input',
+    blk_sd_sub: 'Content / assets',
+    th_part: 'Part', th_desc: 'Description',
+    t_main: 'Main control', t_main_d: 'Runs the firmware and PICO-8 engine; drives display, audio, IMU and storage.',
+    t_disp: 'Display', t_disp_d: 'Color display; games are scaled from a 128×128 viewport.',
+    t_input: 'Controls', t_input_d: 'Joystick for direction; four A/B/X/Y action buttons; scroll wheel; top-edge Power and Menu keys.',
+    t_imu: '6-axis IMU', t_imu_d: 'Motion / posture gameplay input.',
+    t_audio: 'Audio', t_audio_d: 'Speaker for music/effects; microphone for recording and game input.',
+    t_power: 'Power', t_power_d: 'External li-ion battery supported; USB-C charging and power.',
+    t_sd: 'Storage', t_sd_d: 'microSD for extra content/assets.',
+    h2_4: '4 · Two-device play',
+    p_duo: 'One device runs the game and the other joins the same session with its own button layout (games read player two via <code>btn(i, player)</code>). The link is built by the devices; games only call the input API.',
+    h2_5: '5 · Getting started',
+    step1: 'After provisioning, open the <a href="net_cfg.html">web studio</a> provided with the device.',
+    step2: 'Upload any <code>.p8</code> Cart to play, or turn MIDI/images/GIFs into Carts in the studio.',
+    step3: 'To build your own games: see the templates and API in the open repository — <a href="https://github.com/junhuanchen/pixeltoy-open">pixeltoy-open</a>.',
+    foot: 'Shenzhen Yuzhou Vansynx Technology Co., Ltd. · <a href="https://vansynx.cn">vansynx.cn</a> · Developer <a href="https://github.com/junhuanchen">@junhuanchen</a> · This page is pure vector, no bitmaps.'
+  }
+};
+const LS_KEY = 'pixeltoy-language';
+let language = localStorage.getItem(LS_KEY) ||
+  (navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en');
+function applyLanguage(next) {
+  language = MESSAGES[next] ? next : 'zh';
+  localStorage.setItem(LS_KEY, language);
+  document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
+  document.title = MESSAGES[language].pageTitle;
+  document.getElementById('lang-zh').setAttribute('aria-pressed', String(language === 'zh'));
+  document.getElementById('lang-en').setAttribute('aria-pressed', String(language === 'en'));
+  for (const el of document.querySelectorAll('[data-i18n]')) {
+    const value = MESSAGES[language][el.dataset.i18n];
+    if (value != null) el.textContent = value;
+  }
+  for (const el of document.querySelectorAll('[data-i18n-html]')) {
+    const value = MESSAGES[language][el.dataset.i18nHtml];
+    if (value != null) el.innerHTML = value;
+  }
+}
+document.getElementById('lang-zh').onclick = () => applyLanguage('zh');
+document.getElementById('lang-en').onclick = () => applyLanguage('en');
+applyLanguage(language);
+</script>
 </body>
 </html>
