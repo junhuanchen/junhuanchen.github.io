@@ -16,7 +16,8 @@
   .language button[aria-pressed="true"] { background:#6ee7b7; color:#08251d; }
   .wrap { max-width:820px; margin:0 auto; padding:0 16px; }
   h1 { font-size:26px; margin:26px 0 4px; color:#6ee7b7; letter-spacing:-.02em; }
-  h2 { font-size:19px; margin:34px 0 10px; color:#eef2ff; border-left:4px solid #6ee7b7; padding-left:10px; }
+   h2 { font-size:19px; margin:34px 0 10px; color:#eef2ff; border-left:4px solid #6ee7b7; padding-left:10px; }
+   h3 { font-size:16px; margin:24px 0 8px; color:#6ee7b7; }
   p, li { color:#cbd5e1; }
   .lead { color:#e2e8f0; }
   code { background:#0f1b2d; padding:1px 6px; border-radius:6px; font:13px/1.6 ui-monospace,Consolas,monospace; color:#a5f3d0; }
@@ -27,8 +28,6 @@
   svg { display:block; width:100%; height:auto; }
   ul { padding-left:20px; } table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
   th,td { border:1px solid #334155; padding:8px 10px; text-align:left; } th { background:#0f1b2d; color:#6ee7b7; } td { color:#cbd5e1; }
-  .foot { color:#7b8aa5; font-size:13px; margin-top:40px; border-top:1px solid #334155; padding-top:14px; }
-  .foot a { color:#6ee7b7; text-decoration:none; }
   .lbl { fill:#6ee7b7; font:600 11px system-ui,sans-serif; } .lbl2 { fill:#94a3b8; font:500 10px system-ui,sans-serif; }
 </style>
 </head>
@@ -42,15 +41,15 @@
 <div class="wrap">
 
 <h1>PixelToy</h1>
-<p class="lead" data-i18n="lead">一台让人重新聚在一起玩的像素游戏机 · 深圳市语宙梵芯科技有限公司 · vansynx.cn</p>
+<p class="lead" data-i18n="lead">一台让人重新聚在一起玩的像素游戏机</p>
 
 <h2 data-i18n="h2_1">1 · 这是什么</h2>
 <ul>
-<li data-i18n-html="li1">以 <b>卡带</b> 为单位切换玩法的小设备，运行 PICO-8 风格游戏；不同卡带带来不同规则与节奏。</li>
+<li data-i18n-html="li1">以 <b>卡带</b> 为单位切换玩法的小设备，可运行 PICO-8 的游戏；不同卡带带来不同规则与节奏。</li>
 <li data-i18n-html="li2">支持 <b>两台设备本地双人同玩</b>：一台运行游戏，另一台加入同一场游戏，各用自己的操作位置。</li>
 <li data-i18n-html="li3">配套网页工作台可把 <b>MIDI 音乐、图片、GIF</b> 转成卡带内容，也可上传/整理卡带。</li>
 </ul>
-<div class="note warn" data-i18n-html="warn">PixelToy 使用自研固件，围绕 PICO-8 风格卡带构建，<b>不是官方 PICO-8 产品</b>，不保证所有卡带完全一致运行。</div>
+<div class="note warn" data-i18n-html="warn">PixelToy 是独立开发的设备，可运行 PICO-8 的游戏，与 Lexaloffle Software 无关联、未获其背书；不保证所有卡带完全一致运行。</div>
 
 <h2 data-i18n="h2_2">2 · 正面结构</h2>
 <figure><div class="card">
@@ -109,7 +108,7 @@
   <g font-family="system-ui">
     <rect x="190" y="150" width="150" height="64" rx="8" fill="#0f2d2a" stroke="#6ee7b7"/>
     <text x="265" y="178" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700" data-i18n="blk_main">主控</text>
-    <text x="265" y="196" text-anchor="middle" fill="#cbd5e1" font-size="9" data-i18n="blk_main_sub">固件 · PICO-8 引擎 · 外设驱动</text>
+    <text x="265" y="196" text-anchor="middle" fill="#cbd5e1" font-size="9" data-i18n="blk_main_sub">固件 · 游戏引擎 · 外设驱动</text>
 
     <rect x="20" y="30" width="150" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="95" y="49" text-anchor="middle" fill="#6ee7b7" font-size="11" data-i18n="blk_disp">彩色显示屏</text><text x="95" y="64" text-anchor="middle" fill="#94a3b8" font-size="9" data-i18n="blk_disp_sub">128×128 游戏视口</text>
     <rect x="200" y="20" width="170" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="285" y="39" text-anchor="middle" fill="#6ee7b7" font-size="11" data-i18n="blk_input">输入外设</text><text x="285" y="54" text-anchor="middle" fill="#94a3b8" font-size="9" data-i18n="blk_input_sub">摇杆 · 四键 · 滚轮</text>
@@ -123,7 +122,7 @@
 
 <table>
 <tr><th data-i18n="th_part">部件</th><th data-i18n="th_desc">说明</th></tr>
-<tr><td data-i18n="t_main">主控</td><td data-i18n="t_main_d">运行固件与 PICO-8 引擎；驱动显示、音频、IMU、存储。</td></tr>
+<tr><td data-i18n="t_main">主控</td><td data-i18n="t_main_d">运行固件与游戏引擎；驱动显示、音频、IMU、存储。</td></tr>
 <tr><td data-i18n="t_disp">显示</td><td data-i18n="t_disp_d">彩色显示屏；游戏画面按 128×128 视口缩放。</td></tr>
 <tr><td data-i18n="t_input">操控输入</td><td data-i18n="t_input_d">摇杆控制方向；A/B/X/Y 四枚动作键；滚轮上下；机身顶部电源键与菜单键。</td></tr>
 <tr><td data-i18n="t_imu">六轴 IMU</td><td data-i18n="t_imu_d">体感/姿态类玩法输入。</td></tr>
@@ -139,10 +138,24 @@
 <ol>
 <li data-i18n-html="step1">配网后打开随设备提供的 <a href="net_cfg.html">网页工作台</a>。</li>
 <li data-i18n-html="step2">选一个 <code>.p8</code> 卡带上传即可玩；或用工作台把 MIDI/图片/GIF 转成卡带。</li>
-<li data-i18n-html="step3">想自己做游戏：见开源仓库的模板与 API —— <a href="https://github.com/junhuanchen/pixeltoy-open">pixeltoy-open</a>。</li>
+<li data-i18n-html="step3">想自己做游戏：卡带模板、API 说明与 AI 使用指南见 <a href="https://github.com/junhuanchen/pixeltoy-skills">pixeltoy-skills</a>。</li>
 </ol>
 
-<div class="foot" data-i18n-html="foot">深圳市语宙梵芯科技有限公司 · <a href="https://vansynx.cn">vansynx.cn</a> · 开发者 <a href="https://github.com/junhuanchen">@junhuanchen</a> · 本页为纯矢量说明，无位图。</div>
+<h2 data-i18n="h2_6">6 · 按键、模式与屏幕状态</h2>
+<h3 data-i18n="h3_boot">菜单键（BOOT）</h3>
+<p data-i18n="bootActions">双击切换模式，三击进入配网；联网模式下首次双击进入 P1 HOST，之后依次切换到 P2 CLIENT、OFFLINE，再回到 P1 HOST。配网界面单击会退出并重启到联网模式。切换后的屏幕会短暂显示 MODE 和当前模式。</p>
+<h3 data-i18n="h3_pwr">电源键（PWR）</h3>
+<p data-i18n="pwrActions">长按约 2.5 秒开关机。</p>
+<h3 data-i18n="h3_pairsteps">本地双人设置步骤</h3>
+<ol>
+<li data-i18n="pairStepOne">用两台设备分别切换到 P1 HOST 和 P2 CLIENT：反复双击菜单键，直到屏幕短暂显示目标角色；每次切换后设备都会重启。从联网模式开始时，首次双击进入 P1 HOST。</li>
+<li data-i18n="pairStepTwo">在 P1 HOST 上运行支持双人的卡带。P2 CLIENT 连接后会显示同一画面，第二位玩家用 P2 设备的方向键和 A、B 操作。无需路由器或互联网。</li>
+</ol>
+<h3 data-i18n="h3_screen">配网与联机时屏幕会显示什么</h3>
+<ul>
+<li data-i18n="provisionStatus">配网：三击后短暂显示 PROVISION / ONLINE，随后显示二维码与 PROVISION / WAITING。播放配网声音时会显示 AUDIO / RECEIVING、CONFIG / RECEIVED、WIFI / CONNECTING；成功显示 WIFI / CONNECTED。失败时显示 CONNECT / FAILED、AUDIO / TIMEOUT 或 AUDIO CRC / FAILED，之后回到 WAITING，可重试。</li>
+<li data-i18n="pairStatus">联机：切换模式时会显示 MODE / OFFLINE、MODE / P1 HOST 或 MODE / P2 CLIENT。P2 启动后先显示 P2 CLIENT / CONNECTING，再显示 WAIT P1；连上 P1 后切换为游戏画面。</li>
+</ul>
 
 </div>
 <script>
@@ -150,19 +163,19 @@ const MESSAGES = {
   zh: {
     pageTitle: 'PixelToy 产品说明书',
     barBack: '← 返回工作台', barTitle: 'PixelToy 说明书',
-    lead: '一台让人重新聚在一起玩的像素游戏机 · 深圳市语宙梵芯科技有限公司 · vansynx.cn',
+    lead: '一台让人重新聚在一起玩的像素游戏机',
     h2_1: '1 · 这是什么',
-    li1: '以 <b>卡带</b> 为单位切换玩法的小设备，运行 PICO-8 风格游戏；不同卡带带来不同规则与节奏。',
+    li1: '以 <b>卡带</b> 为单位切换玩法的小设备，可运行 PICO-8 的游戏；不同卡带带来不同规则与节奏。',
     li2: '支持 <b>两台设备本地双人同玩</b>：一台运行游戏，另一台加入同一场游戏，各用自己的操作位置。',
     li3: '配套网页工作台可把 <b>MIDI 音乐、图片、GIF</b> 转成卡带内容，也可上传/整理卡带。',
-    warn: 'PixelToy 使用自研固件，围绕 PICO-8 风格卡带构建，<b>不是官方 PICO-8 产品</b>，不保证所有卡带完全一致运行。',
+    warn: 'PixelToy 是独立开发的设备，可运行 PICO-8 的游戏，与 Lexaloffle Software 无关联、未获其背书；不保证所有卡带完全一致运行。',
     h2_2: '2 · 正面结构',
     lbl_display: '① 显示屏', lbl_stick: '② 摇杆', lbl_abxy: '③ 四键 A/B/X/Y',
     lbl_pm: '⑤ 电源键 · ⑥ 菜单键', lbl_wheel: '④ 滚轮（齿轮状）',
     figcap_front: '顶部控制区：⑤ 电源键、⑥ 菜单键在顶边左侧，④ 滚轮（齿轮状，嵌在顶边、露出约三分之一）在顶边右侧。',
     h2_3: '3 · 元器件与主控框图',
     wire_uart: 'UART · 输入', wire_5v: '5V/充电', wire_audio: '音频',
-    blk_main: '主控', blk_main_sub: '固件 · PICO-8 引擎 · 外设驱动',
+    blk_main: '主控', blk_main_sub: '固件 · 游戏引擎 · 外设驱动',
     blk_disp: '彩色显示屏', blk_disp_sub: '128×128 游戏视口',
     blk_input: '输入外设', blk_input_sub: '摇杆 · 四键 · 滚轮',
     blk_imu: '六轴 IMU', blk_imu_sub: '体感 · 姿态检测',
@@ -170,7 +183,7 @@ const MESSAGES = {
     blk_aud: '扬声器 / 麦克风', blk_aud_sub: '外放 · 录音输入',
     blk_sd_sub: '内容 / 资源存储',
     th_part: '部件', th_desc: '说明',
-    t_main: '主控', t_main_d: '运行固件与 PICO-8 引擎；驱动显示、音频、IMU、存储。',
+    t_main: '主控', t_main_d: '运行固件与游戏引擎；驱动显示、音频、IMU、存储。',
     t_disp: '显示', t_disp_d: '彩色显示屏；游戏画面按 128×128 视口缩放。',
     t_input: '操控输入', t_input_d: '摇杆控制方向；A/B/X/Y 四枚动作键；滚轮上下；机身顶部电源键与菜单键。',
     t_imu: '六轴 IMU', t_imu_d: '体感/姿态类玩法输入。',
@@ -182,25 +195,35 @@ const MESSAGES = {
     h2_5: '5 · 上手',
     step1: '配网后打开随设备提供的 <a href="net_cfg.html">网页工作台</a>。',
     step2: '选一个 <code>.p8</code> 卡带上传即可玩；或用工作台把 MIDI/图片/GIF 转成卡带。',
-    step3: '想自己做游戏：见开源仓库的模板与 API —— <a href="https://github.com/junhuanchen/pixeltoy-open">pixeltoy-open</a>。',
-    foot: '深圳市语宙梵芯科技有限公司 · <a href="https://vansynx.cn">vansynx.cn</a> · 开发者 <a href="https://github.com/junhuanchen">@junhuanchen</a> · 本页为纯矢量说明，无位图。'
+    step3: '想自己做游戏：卡带模板、API 说明与 AI 使用指南见 <a href="https://github.com/junhuanchen/pixeltoy-skills">pixeltoy-skills</a>。',
+    h2_6: '6 · 按键、模式与屏幕状态',
+    h3_boot: '菜单键（BOOT）',
+    bootActions: '双击切换模式，三击进入配网；联网模式下首次双击进入 P1 HOST，之后依次切换到 P2 CLIENT、OFFLINE，再回到 P1 HOST。配网界面单击会退出并重启到联网模式。切换后的屏幕会短暂显示 MODE 和当前模式。',
+    h3_pwr: '电源键（PWR）',
+    pwrActions: '长按约 2.5 秒开关机。',
+    h3_pairsteps: '本地双人设置步骤',
+    pairStepOne: '用两台设备分别切换到 P1 HOST 和 P2 CLIENT：反复双击菜单键，直到屏幕短暂显示目标角色；每次切换后设备都会重启。从联网模式开始时，首次双击进入 P1 HOST。',
+    pairStepTwo: '在 P1 HOST 上运行支持双人的卡带。P2 CLIENT 连接后会显示同一画面，第二位玩家用 P2 设备的方向键和 A、B 操作。无需路由器或互联网。',
+    h3_screen: '配网与联机时屏幕会显示什么',
+    provisionStatus: '配网：三击后短暂显示 PROVISION / ONLINE，随后显示二维码与 PROVISION / WAITING。播放配网声音时会显示 AUDIO / RECEIVING、CONFIG / RECEIVED、WIFI / CONNECTING；成功显示 WIFI / CONNECTED。失败时显示 CONNECT / FAILED、AUDIO / TIMEOUT 或 AUDIO CRC / FAILED，之后回到 WAITING，可重试。',
+    pairStatus: '联机：切换模式时会显示 MODE / OFFLINE、MODE / P1 HOST 或 MODE / P2 CLIENT。P2 启动后先显示 P2 CLIENT / CONNECTING，再显示 WAIT P1；连上 P1 后切换为游戏画面。'
   },
   en: {
     pageTitle: 'PixelToy Manual',
     barBack: '← Back to studio', barTitle: 'PixelToy Manual',
-    lead: 'A pixel game console that brings people back together · Shenzhen Yuzhou Vansynx Technology Co., Ltd. · vansynx.cn',
+    lead: 'A pixel game console that brings people back together',
     h2_1: '1 · What it is',
-    li1: 'A small device that switches gameplay by <b>Cartridge</b>, running PICO-8 style games; each Cart brings its own rules and pace.',
+    li1: 'A small device that switches gameplay by <b>Cartridge</b>, playing PICO-8 games; each Cart brings its own rules and pace.',
     li2: 'Supports <b>local two-player play on two devices</b>: one runs the game, the other joins the same session with its own controls.',
     li3: 'The companion web studio turns <b>MIDI music, images, GIFs</b> into Cart content, and manages uploaded Carts.',
-    warn: 'PixelToy runs custom firmware around PICO-8 style Carts and is <b>not an official PICO-8 product</b>; full compatibility of every Cart is not guaranteed.',
+    warn: 'PixelToy is an independently developed device that plays PICO-8 games; it is not related to or endorsed by Lexaloffle Software. Not every Cart is guaranteed to behave identically.',
     h2_2: '2 · Front layout',
     lbl_display: '① Display', lbl_stick: '② Joystick', lbl_abxy: '③ A/B/X/Y buttons',
     lbl_pm: '⑤ Power · ⑥ Menu', lbl_wheel: '④ Scroll wheel',
     figcap_front: 'Top-edge controls: ⑤ Power and ⑥ Menu keys at the left end; ④ the gear-style scroll wheel is embedded in the top edge (about one-third exposed) at the right end.',
     h2_3: '3 · Components and block diagram',
     wire_uart: 'UART · input', wire_5v: '5V/charge', wire_audio: 'audio',
-    blk_main: 'Main control', blk_main_sub: 'Firmware · PICO-8 engine · drivers',
+    blk_main: 'Main control', blk_main_sub: 'Firmware · game engine · drivers',
     blk_disp: 'Color display', blk_disp_sub: '128×128 game viewport',
     blk_input: 'Input peripherals', blk_input_sub: 'Stick · 4 buttons · wheel',
     blk_imu: '6-axis IMU', blk_imu_sub: 'Motion · posture',
@@ -208,7 +231,7 @@ const MESSAGES = {
     blk_aud: 'Speaker / mic', blk_aud_sub: 'Audio out · mic input',
     blk_sd_sub: 'Content / assets',
     th_part: 'Part', th_desc: 'Description',
-    t_main: 'Main control', t_main_d: 'Runs the firmware and PICO-8 engine; drives display, audio, IMU and storage.',
+    t_main: 'Main control', t_main_d: 'Runs the firmware and game engine; drives display, audio, IMU and storage.',
     t_disp: 'Display', t_disp_d: 'Color display; games are scaled from a 128×128 viewport.',
     t_input: 'Controls', t_input_d: 'Joystick for direction; four A/B/X/Y action buttons; scroll wheel; top-edge Power and Menu keys.',
     t_imu: '6-axis IMU', t_imu_d: 'Motion / posture gameplay input.',
@@ -220,8 +243,18 @@ const MESSAGES = {
     h2_5: '5 · Getting started',
     step1: 'After provisioning, open the <a href="net_cfg.html">web studio</a> provided with the device.',
     step2: 'Upload any <code>.p8</code> Cart to play, or turn MIDI/images/GIFs into Carts in the studio.',
-    step3: 'To build your own games: see the templates and API in the open repository — <a href="https://github.com/junhuanchen/pixeltoy-open">pixeltoy-open</a>.',
-    foot: 'Shenzhen Yuzhou Vansynx Technology Co., Ltd. · <a href="https://vansynx.cn">vansynx.cn</a> · Developer <a href="https://github.com/junhuanchen">@junhuanchen</a> · This page is pure vector, no bitmaps.'
+    step3: 'To build your own games: cart templates, API docs, and an AI-assist guide at <a href="https://github.com/junhuanchen/pixeltoy-skills">pixeltoy-skills</a>.',
+    h2_6: '6 · Buttons, modes and on-screen status',
+    h3_boot: 'Menu key (BOOT)',
+    bootActions: 'Double-click to cycle modes, triple-click to enter setup. From online mode, the first double-click selects P1 HOST; further double-clicks cycle through P2 CLIENT, OFFLINE, then P1 HOST. On the setup screen, a single click exits and restarts in online mode. After a mode change, the screen briefly shows MODE and the selected mode.',
+    h3_pwr: 'Power key (PWR)',
+    pwrActions: 'Hold for about 2.5 seconds to turn the device on or off.',
+    h3_pairsteps: 'Local two-player setup',
+    pairStepOne: 'Set one device to P1 HOST and the other to P2 CLIENT: keep double-clicking the menu key until the screen briefly shows the desired role. The device restarts after each change. From online mode, the first double-click selects P1 HOST.',
+    pairStepTwo: 'Run a two-player Cart on P1 HOST. Once connected, P2 CLIENT mirrors its screen; the second player uses the direction controls and A/B on the P2 device. No router or internet connection is needed.',
+    h3_screen: 'What the screen shows during setup and linking',
+    provisionStatus: 'Setup: after three clicks the screen briefly shows PROVISION / ONLINE, then a QR code with PROVISION / WAITING. During audio setup it shows AUDIO / RECEIVING, CONFIG / RECEIVED, and WIFI / CONNECTING; success shows WIFI / CONNECTED. Errors show CONNECT / FAILED, AUDIO / TIMEOUT, or AUDIO CRC / FAILED, then return to WAITING for another try.',
+    pairStatus: 'Linking: changing modes shows MODE / OFFLINE, MODE / P1 HOST, or MODE / P2 CLIENT. P2 starts with P2 CLIENT / CONNECTING, then WAIT P1; after connecting, it switches to the game screen.'
   }
 };
 const LS_KEY = 'pixeltoy-language';
