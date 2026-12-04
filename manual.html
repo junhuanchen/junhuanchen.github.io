@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelToy 产品说明书</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0 0 60px; background:#0b1220; color:#eef2ff; font-family:system-ui,"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.7; }
+  .bar { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px; padding:12px 16px; background:#172238; border-bottom:1px solid #52617a; }
+  .bar a { color:#6ee7b7; text-decoration:none; font-weight:600; }
+  .bar .title { font-weight:800; }
+  .wrap { max-width:820px; margin:0 auto; padding:0 16px; }
+  h1 { font-size:26px; margin:26px 0 4px; color:#6ee7b7; letter-spacing:-.02em; }
+  h2 { font-size:19px; margin:34px 0 10px; color:#eef2ff; border-left:4px solid #6ee7b7; padding-left:10px; }
+  p, li { color:#cbd5e1; }
+  .lead { color:#e2e8f0; }
+  code { background:#0f1b2d; padding:1px 6px; border-radius:6px; font:13px/1.6 ui-monospace,Consolas,monospace; color:#a5f3d0; }
+  .note { border:1px solid #52617a; border-radius:12px; padding:12px 14px; background:#111d30; margin:14px 0; }
+  .note.warn { border-color:#fbbf24; background:#3b2b12ee; color:#fef3c7; }
+  figure { margin:16px 0; }
+  .card { display:inline-block; width:100%; border:1px solid #26405f; border-radius:14px; background:#0f1b2d; padding:8px; }
+  svg { display:block; width:100%; height:auto; }
+  ul { padding-left:20px; } table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+  th,td { border:1px solid #334155; padding:8px 10px; text-align:left; } th { background:#0f1b2d; color:#6ee7b7; } td { color:#cbd5e1; }
+  .foot { color:#7b8aa5; font-size:13px; margin-top:40px; border-top:1px solid #334155; padding-top:14px; }
+  .foot a { color:#6ee7b7; text-decoration:none; }
+  .lbl { fill:#6ee7b7; font:600 11px system-ui,sans-serif; } .lbl2 { fill:#94a3b8; font:500 10px system-ui,sans-serif; }
+</style>
+</head>
+<body>
+<div class="bar"><a href="net_cfg.html">← 返回工作台</a><span class="title">PixelToy 说明书</span></div>
+<div class="wrap">
+
+<h1>PixelToy</h1>
+<p class="lead">一台让人重新聚在一起玩的像素游戏机 · 深圳市语宙梵芯科技有限公司 · vansynx.cn</p>
+
+<h2>1 · 这是什么</h2>
+<ul>
+<li>以 <b>卡带</b> 为单位切换玩法的小设备，运行 PICO-8 风格游戏；不同卡带带来不同规则与节奏。</li>
+<li>支持 <b>两台设备本地双人同玩</b>：一台运行游戏，另一台加入同一场游戏，各用自己的操作位置。</li>
+<li>配套网页工作台可把 <b>MIDI 音乐、图片、GIF</b> 转成卡带内容，也可上传/整理卡带。</li>
+</ul>
+<div class="note warn">PixelToy 基于 ESP32‑S3 与自研固件，围绕 PICO-8 风格卡带构建，<b>不是官方 PICO-8 产品</b>，不保证所有卡带完全一致运行。</div>
+
+<h2>2 · 正面结构</h2>
+<figure><div class="card">
+<svg viewBox="0 0 400 250" role="img" aria-label="正面结构示意图">
+  <!-- gear-style scroll wheel embedded in the top edge: bottom buried in the body, only ~1/3 peeks out -->
+  <circle cx="246" cy="38" r="12.5" fill="#0f1b2d" stroke="#94a3b8" stroke-width="1.6"/>
+  <circle cx="246" cy="38" r="14.6" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="2 5.65"/>
+  <circle cx="246" cy="38" r="8" fill="none" stroke="#64748b" stroke-width="1.4"/>
+  <!-- body outline drawn over the wheel so the wheel reads as emerging from the top edge -->
+  <rect x="120" y="34" width="160" height="196" rx="24" fill="#0f1b2d" stroke="#6ee7b7" stroke-width="1.4"/>
+  <!-- top edge control cluster: two buttons at the left end, scroll wheel at the right end -->
+  <rect x="146" y="38" width="16" height="8" rx="3" fill="#64748b"/>
+  <rect x="169" y="38" width="16" height="8" rx="3" fill="#64748b"/>
+  <rect x="136" y="58" width="128" height="96" rx="5" fill="#05070c" stroke="#334155" stroke-width="1"/>
+  <rect x="142" y="64" width="116" height="84" fill="#0b1220"/>
+  <!-- joystick -->
+  <circle cx="158" cy="192" r="17" fill="none" stroke="#6ee7b7" stroke-width="1.4"/>
+  <circle cx="158" cy="192" r="9" fill="#6ee7b7"/>
+  <!-- 4 action buttons -->
+  <circle cx="244" cy="177" r="7" fill="#6ee7b7"/><circle cx="259" cy="192" r="7" fill="#6ee7b7"/>
+  <circle cx="244" cy="207" r="7" fill="#6ee7b7"/><circle cx="229" cy="192" r="7" fill="#6ee7b7"/>
+  <g stroke="#475569" stroke-width="1" fill="none">
+    <line x1="40" y1="106" x2="135" y2="106"/>
+    <line x1="40" y1="192" x2="140" y2="192"/>
+    <line x1="360" y1="192" x2="250" y2="192"/>
+    <line x1="40" y1="42" x2="144" y2="42"/>
+    <line x1="360" y1="42" x2="263" y2="42"/>
+  </g>
+  <text class="lbl" x="6" y="108">① 显示屏</text>
+  <text class="lbl" x="6" y="194">② 摇杆</text>
+  <text class="lbl" x="394" y="194" text-anchor="end">③ 四键 A/B/X/Y</text>
+  <text class="lbl" x="6" y="44">⑤ 电源键 · ⑥ 菜单键</text>
+  <text class="lbl" x="394" y="44" text-anchor="end">④ 滚轮（齿轮状）</text>
+</svg>
+</div><figcaption>顶部控制区：⑤ 电源键、⑥ 菜单键在顶边左侧，④ 滚轮（齿轮状，嵌在顶边、露出约三分之一）在顶边右侧。</figcaption></figure>
+
+<h2>3 · 元器件与主控框图</h2>
+<figure><div class="card">
+<svg viewBox="0 0 480 320" role="img" aria-label="系统框图">
+  <g stroke="#6ee7b7" stroke-width="1.2" fill="none">
+    <line x1="190" y1="165" x2="170" y2="70"/>
+    <line x1="272" y1="150" x2="276" y2="66"/>
+    <line x1="340" y1="175" x2="415" y2="95"/>
+    <line x1="190" y1="182" x2="160" y2="182"/>
+    <line x1="340" y1="205" x2="398" y2="250"/>
+    <line x1="190" y1="205" x2="160" y2="268"/>
+  </g>
+  <g font-family="system-ui" fill="#64748b" font-size="9">
+    <text x="178" y="118">SPI</text>
+    <text x="250" y="112">UART · 输入</text>
+    <text x="378" y="130">I2C</text>
+    <text x="150" y="178">5V/充电</text>
+    <text x="360" y="234">音频</text>
+    <text x="150" y="242">SDIO</text>
+  </g>
+  <g font-family="system-ui">
+    <rect x="190" y="150" width="150" height="64" rx="8" fill="#0f2d2a" stroke="#6ee7b7"/>
+    <text x="265" y="178" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700">ESP32-S3</text>
+    <text x="265" y="196" text-anchor="middle" fill="#cbd5e1" font-size="9">固件 · PICO-8 引擎 · 外设驱动</text>
+
+    <rect x="20" y="30" width="150" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="95" y="49" text-anchor="middle" fill="#6ee7b7" font-size="11">显示 · ST7789</text><text x="95" y="64" text-anchor="middle" fill="#94a3b8" font-size="9">240×296 · 视口128×128</text>
+    <rect x="200" y="20" width="170" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="285" y="39" text-anchor="middle" fill="#6ee7b7" font-size="11">输入协处理器</text><text x="285" y="54" text-anchor="middle" fill="#94a3b8" font-size="9">摇杆 · 四键 · 滚轮 · 蜂鸣</text>
+    <rect x="370" y="45" width="105" height="46" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="422" y="64" text-anchor="middle" fill="#6ee7b7" font-size="11">六轴 IMU</text><text x="422" y="79" text-anchor="middle" fill="#94a3b8" font-size="9">SC7U22TH</text>
+    <rect x="20" y="155" width="140" height="50" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="90" y="176" text-anchor="middle" fill="#6ee7b7" font-size="11">USB-C 供电 / 充电</text><text x="90" y="191" text-anchor="middle" fill="#94a3b8" font-size="9">锂电充电 + 升压</text>
+    <rect x="330" y="250" width="145" height="48" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="402" y="270" text-anchor="middle" fill="#6ee7b7" font-size="11">扬声器 / 麦克风</text><text x="402" y="285" text-anchor="middle" fill="#94a3b8" font-size="9">外放 · 录音输入</text>
+    <rect x="20" y="250" width="145" height="48" rx="8" fill="#0f1b2d" stroke="#52617a"/><text x="92" y="270" text-anchor="middle" fill="#6ee7b7" font-size="11">microSD</text><text x="92" y="285" text-anchor="middle" fill="#94a3b8" font-size="9">内容 / 资源存储</text>
+  </g>
+</svg>
+</div></figure>
+
+<table>
+<tr><th>部件</th><th>型号 / 规格</th><th>说明</th></tr>
+<tr><td>主控制器</td><td>ESP32-S3</td><td>运行固件与 PICO-8 引擎；驱动显示、音频、IMU、存储。</td></tr>
+<tr><td>显示</td><td>ST7789，240×296</td><td>游戏画面按 128×128 视口缩放。</td></tr>
+<tr><td>操控输入</td><td>摇杆 + 四键 + 滚轮 + 电源/菜单</td><td>摇杆控制方向；A/B/X/Y 四枚动作键；滚轮上下；机身顶部电源键与菜单键。</td></tr>
+<tr><td>六轴 IMU</td><td>SC7U22TH（Silan）</td><td>I2C，用于体感/姿态类玩法。</td></tr>
+<tr><td>音频</td><td>扬声器 + 麦克风</td><td>扬声器外放音乐/音效；麦克风用于录音，可作游戏输入。</td></tr>
+<tr><td>电源</td><td>USB-C + 锂电充电 + 升压</td><td>可外接锂电，USB-C 充电与供电。</td></tr>
+<tr><td>存储</td><td>microSD</td><td>扩展内容/资源存储。</td></tr>
+</table>
+
+<h2>4 · 两台设备联机</h2>
+<p>一台运行游戏、另一台加入同一场游戏，各用自己的按键位置（游戏代码里以
+<code>btn(i, player)</code> 读取第二位玩家）。联机由设备建立，游戏只调用输入接口。</p>
+
+<h2>5 · 上手</h2>
+<ol>
+<li>配网后打开随设备提供的 <a href="net_cfg.html">网页工作台</a>。</li>
+<li>选一个 <code>.p8</code> 卡带上传即可玩；或用工作台把 MIDI/图片/GIF 转成卡带。</li>
+<li>想自己做游戏：见开源仓库的模板与 API —— <a href="https://github.com/junhuanchen/pixeltoy-open">pixeltoy-open</a>。</li>
+</ol>
+
+<div class="foot">深圳市语宙梵芯科技有限公司 · <a href="https://vansynx.cn">vansynx.cn</a> ·
+开发者 <a href="https://github.com/junhuanchen">@junhuanchen</a> · 本页为纯矢量说明，无位图。</div>
+
+</div>
+</body>
+</html>
