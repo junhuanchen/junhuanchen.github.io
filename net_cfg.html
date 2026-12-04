@@ -4318,6 +4318,7 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
   let finderBusy = false;
   let finderStopped = false;
   let finderRunCount = 0;
+  let autoScanDone = false;
   let homeDeviceAvailable = false;
   let localDevicePreview = false;
   let finderStatusShown = false;
@@ -4769,6 +4770,11 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
         candidates.push(baseUrl(normalized));
     };
     add(explicitHost);
+    // Served from a private-IPv4 HTTP page (device soft-AP or LAN host):
+    // that origin is same-scheme and directly reachable, so probe it first.
+    if (location.protocol === 'http:' && isPrivateIpHost(location.hostname)) {
+      add(location.hostname);
+    }
     try {
       const saved = JSON.parse(localStorage.getItem('pixeltoy-device') || '{}');
       add(saved.ip);
@@ -5103,7 +5109,15 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
       if (currentView === 'start') syncHomeSetupPanel(found || homeDeviceAvailable);
       if (!finderStopped && !homeDeviceAvailable && !found && !otherDeviceFound &&
           (currentView === 'device' || currentView === 'start')) {
-        scheduleFinder(3000);
+        if (!autoScanDone && location.protocol === 'http:' &&
+            isPrivateIpHost(location.hostname)) {
+          autoScanDone = true;
+          logDiscovery('Auto-find exhausted on LAN-served page',
+            'starting one automatic subnet scan');
+          scanOtherDevices();
+        } else {
+          scheduleFinder(3000);
+        }
       }
     }
     return false;
@@ -5212,6 +5226,13 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
   function isValidScanPrefix(value) {
     const octets = subnetOctets(value);
     return Boolean(octets && isPrivateSubnet(octets));
+  }
+
+  function isPrivateIpHost(host) {
+    const octets = String(host || '').split('.');
+    if (octets.length !== 4 || !octets.every(part => /^\d{1,3}$/.test(part)))
+      return false;
+    return isPrivateSubnet(octets.map(Number));
   }
 
   function isPrivateSubnet(octets) {
@@ -5409,11 +5430,21 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
       if (firstFound) deviceDiscoveryExpanded = false;
       setScanUi(false);
       renderKnownDevices();
+      if (!firstFound && !finderStopped && !homeDeviceAvailable &&
+          (currentView === 'device' || currentView === 'start')) {
+        scheduleFinder(3000);
+      }
     }
   }
 
   async function findSubnetRanges() {
     const subnets = readSubnets().map(item => item.prefix);
+    // When served from a private-IPv4 HTTP page, its own /24 is the most
+    // likely place to look and needs no extra permission.
+    if (location.protocol === 'http:' && isPrivateIpHost(location.hostname)) {
+      const ownPrefix = subnetPrefix(location.hostname);
+      if (ownPrefix && !subnets.includes(ownPrefix)) subnets.unshift(ownPrefix);
+    }
     knownDevices.forEach(device => {
       const prefix = subnetPrefix(device.ip);
       if (prefix && !subnets.includes(prefix)) subnets.push(prefix);
