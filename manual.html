@@ -136,9 +136,10 @@
 
 <h2 data-i18n="h2_5">5 · 上手</h2>
 <ol>
-<li data-i18n-html="step1">配网后打开随设备提供的 <a href="net_cfg.html">网页工作台</a>。</li>
-<li data-i18n-html="step2">选一个 <code>.p8</code> 卡带上传即可玩；或用工作台把 MIDI/图片/GIF 转成卡带。</li>
-<li data-i18n-html="step3">想自己做游戏：卡带模板、API 说明与 AI 使用指南见 <a href="https://github.com/junhuanchen/pixeltoy-skills">pixeltoy-skills</a>。</li>
+<li data-i18n-html="step1">首次使用：连接 <code>PixelToy-XXXX</code> 热点并打开 <code>192.168.4.1</code> 配网；也可以使用工作台的声音配网。</li>
+<li data-i18n-html="step2">联网后按一下 BOOT，屏幕显示 <code>STUDIO &lt;局域网IP&gt;</code> 和二维码；手机扫码打开设备自带工作台。</li>
+<li data-i18n-html="step3">选一个 <code>.p8</code> 卡带上传即可玩；或用工作台把 MIDI/图片/GIF 转成卡带。</li>
+<li data-i18n-html="step4">想自己做游戏：卡带模板、API 说明与 AI 使用指南见 <a href="https://github.com/junhuanchen/pixeltoy-skills">pixeltoy-skills</a>。</li>
 </ol>
 
 <h2 data-i18n="h2_6">6 · 按键、模式与屏幕状态</h2>
@@ -153,9 +154,13 @@
 </ol>
 <h3 data-i18n="h3_screen">配网与联机时屏幕会显示什么</h3>
 <ul>
-<li data-i18n="provisionStatus">配网：三击后短暂显示 PROVISION / ONLINE，随后显示二维码与 PROVISION / WAITING。播放配网声音时会显示 AUDIO / RECEIVING、CONFIG / RECEIVED、WIFI / CONNECTING；成功显示 WIFI / CONNECTED。失败时显示 CONNECT / FAILED、AUDIO / TIMEOUT 或 AUDIO CRC / FAILED，之后回到 WAITING，可重试。</li>
+<li data-i18n="provisionStatus">配网：三击后屏幕显示热点名 PixelToy-XXXX、IP 192.168.4.1 和指向该地址的二维码。手机连接热点后打开 192.168.4.1（或扫码）进入配网页；也可以播放配网声音。播放声音时会显示 AUDIO / RECEIVING、CONFIG / RECEIVED、WIFI / CONNECTING；成功显示 WIFI / CONNECTED。失败时显示 CONNECT / FAILED、AUDIO / TIMEOUT 或 AUDIO CRC / FAILED，之后回到 WAITING，可重试。</li>
 <li data-i18n="pairStatus">联机：切换模式时会显示 MODE / OFFLINE、MODE / P1 HOST 或 MODE / P2 CLIENT。P2 启动后先显示 P2 CLIENT / CONNECTING，再显示 WAIT P1；连上 P1 后切换为游戏画面。</li>
+<li data-i18n="onlineQrStatus">联网：按一下 BOOT 会显示 STUDIO + 局域网 IP 和二维码；扫码打开 http://&lt;局域网IP&gt;/ 的设备工作台，不需要公网或手动输入 IP。</li>
 </ul>
+
+<h2 data-i18n="h2_7">7 · 固件升级</h2>
+<p data-i18n-html="p_ota">联网后打开设备工作台，进入“设备与内容 → 管理卡带 → 固件升级”，填入 <code>.bin</code> 固件地址并确认。升级期间保持设备通电，成功后设备自动重启；下载或校验失败不会切换启动分区。</p>
 
 </div>
 <script>
@@ -193,20 +198,24 @@ const MESSAGES = {
     h2_4: '4 · 两台设备联机',
     p_duo: '一台运行游戏、另一台加入同一场游戏，各用自己的按键位置（游戏代码里以 <code>btn(i, player)</code> 读取第二位玩家）。联机由设备建立，游戏只调用输入接口。',
     h2_5: '5 · 上手',
-    step1: '配网后打开随设备提供的 <a href="net_cfg.html">网页工作台</a>。',
-    step2: '选一个 <code>.p8</code> 卡带上传即可玩；或用工作台把 MIDI/图片/GIF 转成卡带。',
-    step3: '想自己做游戏：卡带模板、API 说明与 AI 使用指南见 <a href="https://github.com/junhuanchen/pixeltoy-skills">pixeltoy-skills</a>。',
+    step1: '首次使用：连接 <code>PixelToy-XXXX</code> 热点并打开 <code>192.168.4.1</code> 配网；也可以使用工作台的声音配网。',
+    step2: '联网后按一下 BOOT，屏幕显示 <code>STUDIO &lt;局域网IP&gt;</code> 和二维码；手机扫码打开设备自带工作台。',
+    step3: '选一个 <code>.p8</code> 卡带上传即可玩；或用工作台把 MIDI/图片/GIF 转成卡带。',
+    step4: '想自己做游戏：卡带模板、API 说明与 AI 使用指南见 <a href="https://github.com/junhuanchen/pixeltoy-skills">pixeltoy-skills</a>。',
     h2_6: '6 · 按键、模式与屏幕状态',
     h3_boot: '菜单键（BOOT）',
-    bootActions: '双击切换模式，三击进入配网；联网模式下首次双击进入 P1 HOST，之后依次切换到 P2 CLIENT、OFFLINE，再回到 P1 HOST。配网界面单击会退出并重启到联网模式。切换后的屏幕会短暂显示 MODE 和当前模式。',
+    bootActions: '在线模式单击显示 STUDIO + 局域网 IP 和二维码；双击进入离线模式。离线/主机/从机模式下双击在 离线 → P1 HOST → P2 CLIENT → 离线 之间循环；三击进入配网。配网界面单击会退出并重启到联网模式。切换后的屏幕会短暂显示 MODE 和当前模式。',
     h3_pwr: '电源键（PWR）',
     pwrActions: '长按约 2.5 秒开关机。',
     h3_pairsteps: '本地双人设置步骤',
-    pairStepOne: '用两台设备分别切换到 P1 HOST 和 P2 CLIENT：反复双击菜单键，直到屏幕短暂显示目标角色；每次切换后设备都会重启。从联网模式开始时，首次双击进入 P1 HOST。',
+    pairStepOne: '用两台设备分别切换到 P1 HOST 和 P2 CLIENT：反复双击菜单键，直到屏幕短暂显示目标角色；每次切换后设备都会重启。如果当前在联网模式，先双击进入离线模式，再继续双击切换到目标角色。',
     pairStepTwo: '在 P1 HOST 上运行支持双人的卡带。P2 CLIENT 连接后会显示同一画面，第二位玩家用 P2 设备的方向键和 A、B 操作。无需路由器或互联网。',
     h3_screen: '配网与联机时屏幕会显示什么',
-    provisionStatus: '配网：三击后短暂显示 PROVISION / ONLINE，随后显示二维码与 PROVISION / WAITING。播放配网声音时会显示 AUDIO / RECEIVING、CONFIG / RECEIVED、WIFI / CONNECTING；成功显示 WIFI / CONNECTED。失败时显示 CONNECT / FAILED、AUDIO / TIMEOUT 或 AUDIO CRC / FAILED，之后回到 WAITING，可重试。',
-    pairStatus: '联机：切换模式时会显示 MODE / OFFLINE、MODE / P1 HOST 或 MODE / P2 CLIENT。P2 启动后先显示 P2 CLIENT / CONNECTING，再显示 WAIT P1；连上 P1 后切换为游戏画面。'
+    provisionStatus: '配网：三击后屏幕显示热点名 PixelToy-XXXX、IP 192.168.4.1 和指向该地址的二维码。手机连接热点后打开 192.168.4.1（或扫码）进入配网页；也可以播放配网声音。播放声音时会显示 AUDIO / RECEIVING、CONFIG / RECEIVED、WIFI / CONNECTING；成功显示 WIFI / CONNECTED。失败时显示 CONNECT / FAILED、AUDIO / TIMEOUT 或 AUDIO CRC / FAILED，之后回到 WAITING，可重试。',
+    pairStatus: '联机：切换模式时会显示 MODE / OFFLINE、MODE / P1 HOST 或 MODE / P2 CLIENT。P2 启动后先显示 P2 CLIENT / CONNECTING，再显示 WAIT P1；连上 P1 后切换为游戏画面。',
+    onlineQrStatus: '联网：按一下 BOOT 会显示 STUDIO + 局域网 IP 和二维码；扫码打开 http://<局域网IP>/ 的设备工作台，不需要公网或手动输入 IP。',
+    h2_7: '7 · 固件升级',
+    p_ota: '联网后打开设备工作台，进入“设备与内容 → 管理卡带 → 固件升级”，填入 <code>.bin</code> 固件地址并确认。升级期间保持设备通电，成功后设备自动重启；下载或校验失败不会切换启动分区。'
   },
   en: {
     pageTitle: 'PixelToy Manual',
@@ -241,20 +250,24 @@ const MESSAGES = {
     h2_4: '4 · Two-device play',
     p_duo: 'One device runs the game and the other joins the same session with its own button layout (games read player two via <code>btn(i, player)</code>). The link is built by the devices; games only call the input API.',
     h2_5: '5 · Getting started',
-    step1: 'After provisioning, open the <a href="net_cfg.html">web studio</a> provided with the device.',
-    step2: 'Upload any <code>.p8</code> Cart to play, or turn MIDI/images/GIFs into Carts in the studio.',
-    step3: 'To build your own games: cart templates, API docs, and an AI-assist guide at <a href="https://github.com/junhuanchen/pixeltoy-skills">pixeltoy-skills</a>.',
+    step1: 'First use: join the <code>PixelToy-XXXX</code> hotspot and open <code>192.168.4.1</code> to provision; audio provisioning from the studio also works.',
+    step2: 'Once online, press BOOT once. The screen shows <code>STUDIO &lt;LAN IP&gt;</code> and a QR code; scan it to open the device-hosted studio.',
+    step3: 'Upload any <code>.p8</code> Cart to play, or turn MIDI/images/GIFs into Carts in the studio.',
+    step4: 'To build your own games: cart templates, API docs, and an AI-assist guide at <a href="https://github.com/junhuanchen/pixeltoy-skills">pixeltoy-skills</a>.',
     h2_6: '6 · Buttons, modes and on-screen status',
     h3_boot: 'Menu key (BOOT)',
-    bootActions: 'Double-click to cycle modes, triple-click to enter setup. From online mode, the first double-click selects P1 HOST; further double-clicks cycle through P2 CLIENT, OFFLINE, then P1 HOST. On the setup screen, a single click exits and restarts in online mode. After a mode change, the screen briefly shows MODE and the selected mode.',
+    bootActions: 'Online, a single click shows STUDIO + LAN IP and a QR code; a double-click enters offline mode. In offline/host/client mode, double-click cycles Offline → P1 HOST → P2 CLIENT → Offline; triple-click enters setup. On the setup screen, a single click exits and restarts in online mode. After a mode change, the screen briefly shows MODE and the selected mode.',
     h3_pwr: 'Power key (PWR)',
     pwrActions: 'Hold for about 2.5 seconds to turn the device on or off.',
     h3_pairsteps: 'Local two-player setup',
-    pairStepOne: 'Set one device to P1 HOST and the other to P2 CLIENT: keep double-clicking the menu key until the screen briefly shows the desired role. The device restarts after each change. From online mode, the first double-click selects P1 HOST.',
+    pairStepOne: 'Set one device to P1 HOST and the other to P2 CLIENT: keep double-clicking the menu key until the screen briefly shows the desired role. The device restarts after each change. If the device is online, double-click once to enter offline mode, then keep double-clicking to reach the target role.',
     pairStepTwo: 'Run a two-player Cart on P1 HOST. Once connected, P2 CLIENT mirrors its screen; the second player uses the direction controls and A/B on the P2 device. No router or internet connection is needed.',
     h3_screen: 'What the screen shows during setup and linking',
-    provisionStatus: 'Setup: after three clicks the screen briefly shows PROVISION / ONLINE, then a QR code with PROVISION / WAITING. During audio setup it shows AUDIO / RECEIVING, CONFIG / RECEIVED, and WIFI / CONNECTING; success shows WIFI / CONNECTED. Errors show CONNECT / FAILED, AUDIO / TIMEOUT, or AUDIO CRC / FAILED, then return to WAITING for another try.',
-    pairStatus: 'Linking: changing modes shows MODE / OFFLINE, MODE / P1 HOST, or MODE / P2 CLIENT. P2 starts with P2 CLIENT / CONNECTING, then WAIT P1; after connecting, it switches to the game screen.'
+    provisionStatus: 'Setup: after three clicks the screen shows the PixelToy-XXXX hotspot, IP 192.168.4.1, and a QR code for that address. Join the hotspot and open 192.168.4.1 (or scan the code) to reach the setup page; audio provisioning also works. During audio setup it shows AUDIO / RECEIVING, CONFIG / RECEIVED, and WIFI / CONNECTING; success shows WIFI / CONNECTED. Errors show CONNECT / FAILED, AUDIO / TIMEOUT, or AUDIO CRC / FAILED, then return to WAITING for another try.',
+    pairStatus: 'Linking: changing modes shows MODE / OFFLINE, MODE / P1 HOST, or MODE / P2 CLIENT. P2 starts with P2 CLIENT / CONNECTING, then WAIT P1; after connecting, it switches to the game screen.',
+    onlineQrStatus: 'Online: press BOOT once to show STUDIO + LAN IP and a QR code. Scan it to open http://<LAN IP>/ on the device; no public server or manual IP entry is needed.',
+    h2_7: '7 · Firmware update',
+    p_ota: 'Open the device-hosted studio, go to Device & content → Manage Carts → Firmware update, enter the <code>.bin</code> firmware URL, and confirm. Keep the device powered during the update; it restarts when successful. A failed download or verification keeps the current boot partition.'
   }
 };
 const LS_KEY = 'pixeltoy-language';

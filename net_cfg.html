@@ -54,7 +54,10 @@
     html[lang="en"] .home-title span:first-child { display: block; }
     html[lang="en"] .home-title span:last-child { margin-top: 8px; }
     .home-intro { margin: 14px 0 12px; color: #b8c5d8; font-size: 13px; line-height: 1.7; }
-    #switch-http-page { width: auto; margin: 0; padding: 7px 10px; white-space: nowrap; font-size: 13px; }
+    .home-manual { margin: 0; background: transparent; border-color: transparent; color: #94a3b8;
+      font-size: 13px; font-weight: 600; }
+    .home-manual:hover { color: #6ee7b7; }
+    #switch-https-page { width: auto; margin: 0; padding: 7px 10px; white-space: nowrap; font-size: 13px; }
     .home-section { margin: 12px 0 0; border: 1px solid #52617a; border-radius: 12px;
       background: #0f1b2d; }
     .home-section > summary { padding: 13px 15px; color: #6ee7b7; font-weight: 700;
@@ -309,7 +312,7 @@
       <span id="connection-text">--</span>
     </div>
     <div class="top-bar-actions">
-      <button id="switch-http-page" class="secondary" type="button" hidden data-i18n="switchHttpPage"></button>
+      <button id="switch-https-page" class="secondary" type="button" hidden data-i18n="switchHttpsPage"></button>
       <button id="controller-launcher" type="button" hidden aria-controls="controller-drawer" aria-expanded="false" data-i18n="openController"></button>
     </div>
   </div>
@@ -1003,7 +1006,6 @@
       <div class="section-body">
         <p class="home-action-hint" data-i18n="pico8Intro"></p>
         <ul class="pico8-links">
-          <li><a class="manual-link" href="manual.html"><strong>PixelToy 产品说明书 · Manual</strong></a></li>
           <li><a href="https://www.lexaloffle.com/pico-8.php" target="_blank" rel="noopener noreferrer" data-i18n="pico8OfficialSite"></a></li>
           <li><a href="https://www.pico-8-edu.com/" target="_blank" rel="noopener noreferrer" data-i18n="pico8Online"></a></li>
           <li><a href="https://www.lexaloffle.com/dl/docs/pico-8_manual.html" target="_blank" rel="noopener noreferrer" data-i18n="pico8ApiDocs"></a></li>
@@ -1017,8 +1019,10 @@
     </details>
     <p class="home-contact">
       <span class="home-version"><span data-i18n="webUpdatedAt"></span>
-        <time datetime="2026-12-05T03:17:00+08:00">2026-12-05 03:17</time></span>
+        <time datetime="2026-12-06T03:00:00+08:00">2026-12-06 03:00</time></span>
     </p>
+    <a id="home-manual" class="manual-link home-manual" href="manual.html"
+       data-i18n="manualLink">PixelToy 产品说明书 · Manual</a>
   </section>
   <section id="device-view" class="view" hidden>
     <h1 data-i18n="manageHeading"></h1>
@@ -2943,7 +2947,8 @@ end`;
       homeTitleLine1: '把游戏、音乐、壁纸',
       homeTitleLine2: '还有朋友，都装进这块像素世界里',
       homeIntro: 'AI 创作像素玩具。连上 Wi‑Fi 就能推送游戏卡带，也能上传素材制作 MIDI 音乐卡带和 GIF 动态壁纸卡带；切换本地模式后，还能与朋友面对面双人同玩。',
-      switchHttpPage: '切回本地 HTTP 访问', httpHostPrompt: '输入本机局域网内设备的地址（如 192.168.123.201 或 pixeltoy.local）',
+      manualLink: 'PixelToy 产品说明书 · Manual',
+      switchHttpsPage: '打开 HTTPS 在线版',
       homeFoundDevice: '已发现的设备：',
       homeOpenManageHint: '点此进入设备管理 →', homeDeviceCurrent: '当前连接',
       homeDeviceOnline: '在线设备', homeDeviceChecking: '正在检测…', homeDeviceOffline: '掉线设备',
@@ -3025,7 +3030,7 @@ end`;
       manualConnectFailed: '未能连接 {host}（已尝试 {attempts} 次，共 {seconds} 秒）：{error}。请确认 IP 地址、设备已开机，且手机或电脑与设备处于同一 Wi-Fi。',
       discoveryFailed: '设备发现失败：{error}', invalidDevice: '响应不是有效的 PixelToy 设备',
       requestTimeout: '请求超时', requestBlocked: '无法访问 pixeltoy.local（请检查局域网权限、mDNS 和 CORS）',
-      deviceFound: '✓ 已发现设备', deviceName: '设备', deviceId: 'ID', deviceIp: 'IP 地址',
+      deviceFound: '✓ 已发现设备', deviceName: '设备', deviceId: 'ID', deviceIp: '局域网 IP',
       deviceModel: '型号', deviceVersion: '固件', discoveryTime: '发现耗时',
       secondsValue: '{seconds} 秒 / {attempts} 次',
       invalidHost: '请输入私有局域网 IP 或 .local 地址',
@@ -3187,7 +3192,8 @@ end`;
       homeTitleLine1: 'Games, music, and wallpapers',
       homeTitleLine2: 'plus friends, all in this pixel world.',
       homeIntro: 'A pixel toy for AI-assisted creation. Connect to Wi-Fi to send game Carts, or upload media to make MIDI music Carts and GIF animated wallpaper Carts. Switch to local mode to play face-to-face with a friend.',
-      switchHttpPage: 'Switch to local HTTP access', httpHostPrompt: 'Enter the device address on your LAN (e.g. 192.168.123.201 or pixeltoy.local)',
+      manualLink: 'PixelToy Product Manual · Manual',
+      switchHttpsPage: 'Open HTTPS site',
       homeFoundDevice: 'Known devices:',
       homeOpenManageHint: 'Open device management →', homeDeviceCurrent: 'Connected now',
       homeDeviceOnline: 'Online', homeDeviceChecking: 'Checking…', homeDeviceOffline: 'Offline',
@@ -3269,7 +3275,7 @@ end`;
       manualConnectFailed: 'Could not connect to {host} after {attempts} attempts in {seconds}s: {error}. Check the IP address, make sure the device is powered on, and confirm both devices are on the same Wi-Fi network.',
       discoveryFailed: 'Device discovery failed: {error}', invalidDevice: 'The response is not a valid PixelToy device',
       requestTimeout: 'Request timed out', requestBlocked: 'Cannot reach pixeltoy.local (check local network permission, mDNS, and CORS)',
-      deviceFound: '✓ Device found', deviceName: 'Device', deviceId: 'ID', deviceIp: 'IP address',
+      deviceFound: '✓ Device found', deviceName: 'Device', deviceId: 'ID', deviceIp: 'LAN IP',
       deviceModel: 'Model', deviceVersion: 'Firmware', discoveryTime: 'Discovery time',
       secondsValue: '{seconds}s / {attempts} attempts',
       invalidHost: 'Enter a private LAN IP or .local address',
@@ -3451,6 +3457,9 @@ const BUILTIN_GAMES = [{"id":"triple_town","title":"三重镇","fileName":"tripl
   const DEVICE_LIST_STORAGE_KEY = 'pixeltoy-device-list';
   const DEVICE_SELECTION_STORAGE_KEY = 'pixeltoy-selected-device';
   const MAX_KNOWN_DEVICES = 2;
+  // Same source file is embedded in firmware and deployed to the public site.
+  // Desktop users can jump from the device HTTP page to the HTTPS copy.
+  const PUBLIC_STUDIO_URL = 'https://junhuanchen.github.io/net_cfg.html';
   let knownDevices = [];
   try {
     const storedDevices = JSON.parse(localStorage.getItem(DEVICE_LIST_STORAGE_KEY) || '[]');
@@ -4627,13 +4636,20 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
 
   document.getElementById('lang-zh').onclick = () => applyLanguage('zh');
   document.getElementById('lang-en').onclick = () => applyLanguage('en');
-  const httpSwitch = document.getElementById('switch-http-page');
-  httpSwitch.hidden = location.protocol !== 'https:';
-  httpSwitch.onclick = () => {
-    const host = prompt(text('httpHostPrompt'), localStorage.getItem('pixeltoy-http-host') || '');
-    if (!host || !host.trim()) return;
-    localStorage.setItem('pixeltoy-http-host', host.trim());
-    location.replace('http://' + host.trim() + location.pathname + location.search);
+  const httpsSwitch = document.getElementById('switch-https-page');
+  const localDeviceOrigin = location.protocol === 'http:' &&
+    (isPrivateIpHost(location.hostname) || location.hostname.endsWith('.local'));
+  const desktopDeviceHttpPage = localDeviceOrigin &&
+    window.matchMedia('(pointer: fine)').matches;
+  httpsSwitch.hidden = true;
+  httpsSwitch.onclick = () => {
+    let url;
+    try { url = new URL(PUBLIC_STUDIO_URL); } catch (_) { return; }
+    url.searchParams.set('host', location.hostname);
+    url.searchParams.set('relay', '0');
+    const id = (document.getElementById('device-id').textContent || '').trim().toUpperCase();
+    if (/^[0-9A-F]{4}$/.test(id)) url.searchParams.set('id', id);
+    location.href = url.toString();
   };
   applyLanguage(language);
 
@@ -4777,6 +4793,7 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
     return { host, id: /^[0-9A-F]{4}$/.test(id) ? id : '', relay };
   })();
   let qrExpectedId = qrLink ? qrLink.id : '';
+  const qrTargetId = qrLink ? qrLink.id : '';
 
   // ?ota=<firmware-url> turns the studio into an OTA trigger link. The URL is
   // validated and submitted to /api/ota once a device connection is ready.
@@ -5025,6 +5042,9 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
     document.getElementById('device-name').textContent = info.name || 'PixelToy';
     document.getElementById('device-id').textContent = info.id;
     document.getElementById('device-ip').textContent = info.ip || '--';
+    const addressInput = document.getElementById('device-address');
+    if (addressInput && !addressInput.value && info.ip)
+      addressInput.value = info.ip;
     document.getElementById('device-model').textContent = info.model || '--';
     document.getElementById('device-version').textContent = info.version || '--';
     const modeSelect = document.getElementById('controller-device-mode');
@@ -5035,6 +5055,7 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
     });
     deviceCard.hidden = false;
     deviceTools.hidden = false;
+    httpsSwitch.hidden = !desktopDeviceHttpPage;
     document.getElementById('controller-launcher').hidden = currentView !== 'device';
     showTool(otaLink && otaAutoState === 'pending' ? 'manage' : 'create');
     if (navigate) showView('device');
@@ -5196,7 +5217,8 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
         attempt++;
         try {
           const info = await requestDeviceInfo(candidate);
-          if (selectedDeviceId && info.id !== selectedDeviceId) {
+          if (selectedDeviceId && info.id !== selectedDeviceId &&
+              info.id !== qrTargetId) {
             const selectedDevice = knownDevices.find(device =>
               device.id === selectedDeviceId);
             if (!currentBaseUrl && selectedDevice &&
@@ -5279,7 +5301,7 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
       try {
         const info = await requestDeviceInfo(candidate);
         if (respectSelection && !explicitOnly && selectedDeviceId &&
-            info.id !== selectedDeviceId) {
+            info.id !== selectedDeviceId && info.id !== qrTargetId) {
           offerDiscoveredDevice(info);
           return false;
         }
@@ -6640,6 +6662,11 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
   };
   document.getElementById('nav-start').onclick = () => showView('start', true);
   document.getElementById('nav-device').onclick = () => { showTool('create'); showView('device', true); };
+  const initialAddress = qrLink?.host ||
+    (localDeviceOrigin ? location.hostname : '');
+  const addressField = document.getElementById('device-address');
+  if (initialAddress && addressField && !addressField.value)
+    addressField.value = initialAddress;
   showView('start');
   renderConnectionStatus();
   startLocalDevicePreview();
