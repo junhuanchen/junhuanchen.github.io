@@ -230,9 +230,9 @@
     .midi-options summary { cursor: pointer; color: #d7e0ef; font-weight: 700; }
     .midi-options label { margin-top: 10px; }
     .midi-track-play { font-size: 12px; }
-    #remote-cart-fallback { margin-top: 10px; padding: 12px; border: 1px solid #f59e0b; border-radius: 10px; background: #2b2114; }
-    #remote-cart-fallback p { margin: 0 0 8px; color: #fde68a; }
-    #remote-cart-fallback a { margin: 0; }
+    .remote-cart-fallback { margin-top: 10px; padding: 12px; border: 1px solid #f59e0b; border-radius: 10px; background: #2b2114; }
+    .remote-cart-fallback p { margin: 0 0 8px; color: #fde68a; }
+    .remote-cart-fallback a { margin: 0; }
     #cart-paste { box-sizing: border-box; width: 100%; min-height: 150px; margin: 7px 0; padding: 12px;
       border: 1px solid #52617a; border-radius: 10px; background: #0f1b2d; color: #eef2ff;
       font: 13px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; resize: vertical; }
@@ -1107,7 +1107,7 @@
         <label for="cart-url" data-i18n="cartUrlLabel"></label>
         <input id="cart-url" type="url" inputmode="url" autocomplete="off" data-i18n-placeholder="cartUrlPlaceholder">
         <button id="run-cart-url" class="secondary" type="button" data-i18n="runCartUrl"></button>
-        <section id="remote-cart-fallback" hidden>
+        <section id="remote-cart-fallback" class="remote-cart-fallback" hidden>
           <p data-i18n="remoteDownloadHint"></p>
           <a id="remote-cart-download" target="_blank" rel="noopener noreferrer" data-i18n="openCartDownload"></a>
         </section>
@@ -1266,10 +1266,30 @@
         <input id="run-storage-cart-file" type="file" accept=".p8,.p8.png,image/png">
         <button id="run-storage-cart" type="button" data-i18n="pushCart"></button>
         <small data-i18n="pushCartHint"></small>
+        <label for="run-storage-cart-url" data-i18n="cartUrlLabel"></label>
+        <input id="run-storage-cart-url" type="url" inputmode="url" autocomplete="off"
+               data-i18n-placeholder="cartUrlPlaceholder">
+        <button id="run-storage-cart-url-button" class="secondary" type="button"
+                data-i18n="runCartUrl"></button>
+        <section id="storage-remote-cart-fallback" class="remote-cart-fallback" hidden>
+          <p data-i18n="remoteDownloadHint"></p>
+          <a id="storage-remote-cart-download" target="_blank" rel="noopener noreferrer"
+             data-i18n="openCartDownload"></a>
+        </section>
         <hr class="connect-divider">
         <input id="storage-file" type="file" accept=".p8,.p8.png,image/png">
         <button id="upload-storage" type="button" data-i18n="uploadStorage"></button>
         <button id="format-storage" class="danger" type="button" data-i18n="formatStorage"></button>
+      </section>
+      <section id="ota-tool" class="tool-section" data-category="manage" hidden>
+        <h3 data-i18n="otaHeading"></h3>
+        <p><small data-i18n="otaIntro"></small></p>
+        <label for="ota-url" data-i18n="otaUrlLabel"></label>
+        <input id="ota-url" type="url" inputmode="url" autocomplete="off"
+               placeholder="https://example.com/pixeltoy.bin" data-i18n-placeholder="otaUrlPlaceholder">
+        <button id="ota-start" type="button" data-i18n="otaStart"></button>
+        <small data-i18n="otaHint"></small>
+        <small data-i18n="otaLinkHint"></small>
       </section>
     </section>
     <section id="controller-drawer" hidden>
@@ -3143,7 +3163,22 @@ end`;
       runStorageConfirm: '运行“{name}”？设备将覆盖当前 Cart 并重启。',
       deleteStorageConfirm: '确认删除“{name}”？此操作不可撤销。',
       storageRunning: '正在安装 {name}，设备即将重启。', storageDeleted: '已删除 {name}。',
-      storageActionFailed: '文件操作失败：{error}'
+      storageActionFailed: '文件操作失败：{error}',
+      otaHeading: '固件升级（OTA）',
+      otaIntro: '让设备从固件地址下载新固件。升级期间请保持设备通电，成功后设备会自动重启。',
+      otaUrlLabel: '固件 URL（.bin）',
+      otaUrlPlaceholder: 'https://example.com/pixeltoy.bin',
+      otaStart: '下载并升级',
+      otaHint: '仅支持 http:// 或 https:// 地址。下载或校验失败时不会切换启动分区。',
+      otaLinkHint: '也可以在网址后加 ?ota=<固件地址>，连接设备后自动发起升级。',
+      otaStarting: '正在提交固件升级请求……',
+      otaSubmitted: '已提交固件升级，设备正在下载并写入。成功后会自动重启，请保持设备通电。',
+      otaInvalidUrl: '请输入 http:// 或 https:// 开头的固件地址',
+      otaNoDevice: '请先连接 PixelToy 设备，再开始固件升级。',
+      otaUnsupported: '当前设备固件不支持网页 OTA，请先通过 USB 升级。',
+      otaFailed: '固件升级提交失败：{error}',
+      otaCancelled: '已取消固件升级。',
+      otaConfirm: '确定让设备从以下地址升级固件吗？\n{url}\n\n设备会下载并重启；失败会保留当前固件。'
     },
     en: {
       title: 'PixelToy Studio',
@@ -3373,7 +3408,22 @@ end`;
       runStorageConfirm: 'Run “{name}”? The device will replace the current Cart and restart.',
       deleteStorageConfirm: 'Delete “{name}”? This cannot be undone.',
       storageRunning: 'Installing {name}. The device is restarting.', storageDeleted: 'Deleted {name}.',
-      storageActionFailed: 'File operation failed: {error}'
+      storageActionFailed: 'File operation failed: {error}',
+      otaHeading: 'Firmware update (OTA)',
+      otaIntro: 'Download new firmware onto the device from a URL. Keep the device powered during the update; it restarts automatically on success.',
+      otaUrlLabel: 'Firmware URL (.bin)',
+      otaUrlPlaceholder: 'https://example.com/pixeltoy.bin',
+      otaStart: 'Download and update',
+      otaHint: 'Only http:// or https:// URLs are accepted. A failed download or verification keeps the current boot partition.',
+      otaLinkHint: 'You can also append ?ota=<firmware-url> to this page URL to start the update after the device connects.',
+      otaStarting: 'Submitting the firmware update request…',
+      otaSubmitted: 'Update submitted. The device is downloading and writing the firmware now. It restarts automatically on success; keep it powered.',
+      otaInvalidUrl: 'Enter a firmware URL starting with http:// or https://',
+      otaNoDevice: 'Connect a PixelToy device before starting a firmware update.',
+      otaUnsupported: 'This device firmware does not support web OTA. Update it over USB first.',
+      otaFailed: 'Could not submit the firmware update: {error}',
+      otaCancelled: 'Firmware update cancelled.',
+      otaConfirm: 'Update the device firmware from this URL?\n{url}\n\nThe device will download and restart; the current firmware is kept if the update fails.'
     }
   };
   const encoder = new TextEncoder();
@@ -4282,14 +4332,17 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
     'selectCart', 'noDeviceConnected', 'cartPasteEmpty', 'cartPasteTooLarge',
     'midiBuildFailed', 'selectMidi', 'noMidiToPreview', 'storageActionFailed',
     'invalidCartUrl', 'imageCartNoFile', 'gifWallpaperNoFile', 'gifWallpaperTooLarge',
-    'builtinGameLoadFailed', 'deviceSwitchFailed', 'deviceModeSwitchFailed'
+    'builtinGameLoadFailed', 'deviceSwitchFailed', 'deviceModeSwitchFailed',
+    'otaInvalidUrl', 'otaNoDevice', 'otaUnsupported', 'otaFailed'
   ]);
-  const warningStatusKeys = new Set(['scanCancelled', 'gifWallpaperStatic', 'deviceModeSwitching']);
+  const warningStatusKeys = new Set(['scanCancelled', 'gifWallpaperStatic', 'deviceModeSwitching',
+    'otaCancelled']);
   const successStatusKeys = new Set([
     'connected', 'scanFound', 'cartUploaded', 'midiBuilt', 'storageDeleted',
     'storageUploaded', 'formatDone', 'imageCartConverted', 'imageCartPushed',
     'gifWallpaperConverted', 'gifWallpaperPushed', 'builtinGameLoaded',
-    'cartPasteWrapped', 'cartPasteUploaded', 'scanDevicesFound', 'deviceSwitched'
+    'cartPasteWrapped', 'cartPasteUploaded', 'scanDevicesFound', 'deviceSwitched',
+    'otaSubmitted'
   ]);
   let language = localStorage.getItem('pixeltoy-language') ||
     (navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en');
@@ -4725,6 +4778,16 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
   })();
   let qrExpectedId = qrLink ? qrLink.id : '';
 
+  // ?ota=<firmware-url> turns the studio into an OTA trigger link. The URL is
+  // validated and submitted to /api/ota once a device connection is ready.
+  const otaLink = (() => {
+    let url;
+    try { url = new URL(location.href); } catch (_) { return ''; }
+    return String(url.searchParams.get('ota') ||
+      url.searchParams.get('firmware') || '').trim();
+  })();
+  let otaAutoState = otaLink ? 'pending' : 'idle';
+
   function baseUrl(host) {
     if (qrLink?.relay) return `${location.origin}/d/${host}`;
     return `http://${host}`;
@@ -4973,7 +5036,7 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
     deviceCard.hidden = false;
     deviceTools.hidden = false;
     document.getElementById('controller-launcher').hidden = currentView !== 'device';
-    showTool('create');
+    showTool(otaLink && otaAutoState === 'pending' ? 'manage' : 'create');
     if (navigate) showView('device');
     if (persist) {
       rememberDiscoveredDevice(info, deviceBaseUrl);
@@ -4987,6 +5050,94 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
       }));
     }
     renderKnownDevices();
+    maybeAutoStartOta();
+  }
+
+  function isFirmwareUrl(value) {
+    try {
+      const url = new URL(String(value || '').trim());
+      return (url.protocol === 'http:' || url.protocol === 'https:') &&
+        Boolean(url.hostname);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function clearOtaQueryParam() {
+    try {
+      const url = new URL(location.href);
+      if (!url.searchParams.has('ota') && !url.searchParams.has('firmware')) return;
+      url.searchParams.delete('ota');
+      url.searchParams.delete('firmware');
+      history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+    } catch (_) {}
+  }
+
+  async function startOta(value) {
+    const url = String(value || '').trim();
+    if (!currentBaseUrl) {
+      setStatus('otaNoDevice');
+      return false;
+    }
+    if (!isFirmwareUrl(url)) {
+      setStatus('otaInvalidUrl');
+      if (otaAutoState === 'started') otaAutoState = 'failed';
+      return false;
+    }
+    const input = document.getElementById('ota-url');
+    const button = document.getElementById('ota-start');
+    if (input) input.value = url;
+    if (button) button.disabled = true;
+    setStatus('otaStarting');
+    try {
+      const response = await fetch(`${currentBaseUrl}/api/ota`, {
+        method: 'POST', mode: 'cors', targetAddressSpace: 'local',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'text/plain' }, body: url
+      });
+      const result = await response.json().catch(() => ({}));
+      if (response.status === 404) {
+        const error = new Error(result.error || `HTTP ${response.status}`);
+        error.unsupported = true;
+        throw error;
+      }
+      if (!response.ok || !result.ok)
+        throw new Error(result.error || `HTTP ${response.status}`);
+      setStatus('otaSubmitted');
+      if (otaAutoState === 'started') otaAutoState = 'queued';
+      clearOtaQueryParam();
+      return true;
+    } catch (error) {
+      setStatus(error?.unsupported ? 'otaUnsupported' : 'otaFailed', {
+        error: error?.message || String(error)
+      });
+      if (otaAutoState === 'started') otaAutoState = 'failed';
+      return false;
+    } finally {
+      if (button) button.disabled = false;
+    }
+  }
+
+  function maybeAutoStartOta() {
+    if (!otaLink || otaAutoState !== 'pending' || !currentBaseUrl || localDevicePreview)
+      return;
+    otaAutoState = 'awaiting-confirm';
+    const input = document.getElementById('ota-url');
+    if (input) input.value = otaLink;
+    showView('device');
+    showTool('manage');
+    if (!isFirmwareUrl(otaLink)) {
+      otaAutoState = 'failed';
+      setStatus('otaInvalidUrl');
+      return;
+    }
+    if (!window.confirm(text('otaConfirm', { url: otaLink }))) {
+      otaAutoState = 'cancelled';
+      setStatus('otaCancelled');
+      return;
+    }
+    otaAutoState = 'started';
+    startOta(otaLink);
   }
 
   async function startQrLinkedDevice() {
@@ -5527,15 +5678,17 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
       { error: error.message });
   }
 
-  function showRemoteCartFallback(url, statusKey = 'remoteDownloadRequired') {
-    const fallback = document.getElementById('remote-cart-fallback');
-    const link = document.getElementById('remote-cart-download');
+  function showRemoteCartFallback(url, statusKey = 'remoteDownloadRequired',
+      fallbackId = 'remote-cart-fallback', linkId = 'remote-cart-download') {
+    const fallback = document.getElementById(fallbackId);
+    const link = document.getElementById(linkId);
     link.href = url;
     fallback.hidden = false;
     setStatus(statusKey);
   }
 
-  async function remoteCartFile(url) {
+  async function remoteCartFile(url, fallbackId = 'remote-cart-fallback',
+      linkId = 'remote-cart-download') {
     setStatus('downloadingCartUrl');
     let response;
     try {
@@ -5545,12 +5698,12 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
         })
         : await fetch(url, { mode: 'cors', cache: 'no-store' });
     } catch (_) {
-      showRemoteCartFallback(url);
+      showRemoteCartFallback(url, 'remoteDownloadRequired', fallbackId, linkId);
       return null;
     }
     if (!response.ok) {
       showRemoteCartFallback(url, currentBaseUrl && response.status === 404
-        ? 'remoteFetchUnsupported' : 'remoteDownloadRequired');
+        ? 'remoteFetchUnsupported' : 'remoteDownloadRequired', fallbackId, linkId);
       return null;
     }
     const contentType = response.headers.get('Content-Type') || '';
@@ -7071,32 +7224,50 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
     runSelectedCart('cart-file', document.getElementById('push-cart'));
   document.getElementById('run-storage-cart').onclick = () =>
     runSelectedCart('run-storage-cart-file', document.getElementById('run-storage-cart'));
-  document.getElementById('cart-url').oninput = () => {
-    document.getElementById('remote-cart-fallback').hidden = true;
-  };
-  document.getElementById('run-cart-url').onclick = async () => {
-    const button = document.getElementById('run-cart-url');
-    let url;
-    try {
-      url = PixelToyP8Png.normalizeRemoteUrl(
-        document.getElementById('cart-url').value);
-    } catch (_) {
-      setStatus('invalidCartUrl');
-      return;
+  const otaUrlInput = document.getElementById('ota-url');
+  const otaStartButton = document.getElementById('ota-start');
+  if (otaUrlInput && otaLink) otaUrlInput.value = otaLink;
+  if (otaStartButton)
+    otaStartButton.onclick = () => startOta(otaUrlInput?.value || '');
+  if (otaUrlInput) otaUrlInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      startOta(otaUrlInput.value);
     }
-    button.disabled = true;
-    document.getElementById('remote-cart-fallback').hidden = true;
-    try {
-      const file = await remoteCartFile(url);
-      if (!file) return;
-      await uploadFile(file, '/api/push');
-      setStatus('cartUploaded');
-    } catch (error) {
-      reportCartFailure(error);
-    } finally {
-      button.disabled = false;
-    }
-  };
+  });
+  function bindRemoteCartUrl(urlInputId, buttonId, fallbackId, linkId) {
+    const urlInput = document.getElementById(urlInputId);
+    const button = document.getElementById(buttonId);
+    urlInput.oninput = () => {
+      document.getElementById(fallbackId).hidden = true;
+    };
+    button.onclick = async () => {
+      let url;
+      try {
+        url = PixelToyP8Png.normalizeRemoteUrl(urlInput.value);
+      } catch (_) {
+        setStatus('invalidCartUrl');
+        return;
+      }
+      button.disabled = true;
+      document.getElementById(fallbackId).hidden = true;
+      try {
+        const file = await remoteCartFile(url, fallbackId, linkId);
+        if (!file) return;
+        await uploadFile(file, '/api/push');
+        setStatus('cartUploaded');
+      } catch (error) {
+        reportCartFailure(error);
+      } finally {
+        button.disabled = false;
+      }
+    };
+  }
+
+  bindRemoteCartUrl('cart-url', 'run-cart-url',
+    'remote-cart-fallback', 'remote-cart-download');
+  bindRemoteCartUrl('run-storage-cart-url', 'run-storage-cart-url-button',
+    'storage-remote-cart-fallback', 'storage-remote-cart-download');
   document.getElementById('refresh-storage').onclick = refreshStorage;
   document.getElementById('upload-storage').onclick = async () => {
     const button = document.getElementById('upload-storage');
