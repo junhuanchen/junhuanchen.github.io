@@ -54,9 +54,9 @@
     html[lang="en"] .home-title span:first-child { display: block; }
     html[lang="en"] .home-title span:last-child { margin-top: 8px; }
     .home-intro { margin: 14px 0 12px; color: #b8c5d8; font-size: 13px; line-height: 1.7; }
-    .home-manual { margin: 0; background: transparent; border-color: transparent; color: #94a3b8;
-      font-size: 13px; font-weight: 600; }
-    .home-manual:hover { color: #6ee7b7; }
+    .home-manual { margin: 12px 0 0; background: transparent; border-color: #6ee7b7; color: #6ee7b7;
+      font-size: 14px; font-weight: 700; }
+    .home-manual:hover { background: #6ee7b71a; }
     #switch-https-page { width: auto; margin: 0; padding: 7px 10px; white-space: nowrap; font-size: 13px; }
     .home-section { margin: 12px 0 0; border: 1px solid #52617a; border-radius: 12px;
       background: #0f1b2d; }
@@ -1021,8 +1021,6 @@
       <span class="home-version"><span data-i18n="webUpdatedAt"></span>
         <time datetime="2026-12-06T03:00:00+08:00">2026-12-06 03:00</time></span>
     </p>
-    <a id="home-manual" class="manual-link home-manual" href="manual.html"
-       data-i18n="manualLink">PixelToy 产品说明书 · Manual</a>
   </section>
   <section id="device-view" class="view" hidden>
     <h1 data-i18n="manageHeading"></h1>
@@ -1348,6 +1346,8 @@
     </section>
   </section>
   <p id="status" aria-live="polite"></p>
+  <a id="home-manual" class="manual-link home-manual" href="manual.html"
+     data-i18n="manualLink">PixelToy 产品说明书 · Manual</a>
 </main>
 <script>
 (function (root, factory) {
