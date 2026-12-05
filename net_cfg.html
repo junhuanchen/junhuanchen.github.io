@@ -4643,13 +4643,7 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
     window.matchMedia('(pointer: fine)').matches;
   httpsSwitch.hidden = true;
   httpsSwitch.onclick = () => {
-    let url;
-    try { url = new URL(PUBLIC_STUDIO_URL); } catch (_) { return; }
-    url.searchParams.set('host', location.hostname);
-    url.searchParams.set('relay', '0');
-    const id = (document.getElementById('device-id').textContent || '').trim().toUpperCase();
-    if (/^[0-9A-F]{4}$/.test(id)) url.searchParams.set('id', id);
-    location.href = url.toString();
+    location.href = PUBLIC_STUDIO_URL;
   };
   applyLanguage(language);
 
