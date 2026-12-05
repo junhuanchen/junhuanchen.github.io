@@ -3084,7 +3084,7 @@ end`;
       aiGameTenDrops: '十滴水（随机与解谜）',
       customCartHeading: '运行自定义卡带', pushCart: '覆盖当前卡带并运行',
       pushCartHint: '上传成功后设备会重启并运行新卡带；加载失败时会回退到内置卡带。',
-      cartUrlLabel: '从 Lexaloffle 链接导入', cartUrlPlaceholder: '粘贴 https://www.lexaloffle.com/...p8.png',
+      cartUrlLabel: '从 p8.xxx 链接导入', cartUrlPlaceholder: '粘贴 https://www.xxxxx.com/...p8.png',
       runCartUrl: '从链接转换并运行', downloadingCartUrl: '正在下载远程 P8.PNG……',
       cartPasteLabel: '或直接粘贴 Cart / Lua 代码',
       cartPastePlaceholder: '在此粘贴完整的 .p8 文本，或纯 Lua 代码（如 AI 生成的卡带源码）……',
@@ -3314,7 +3314,7 @@ end`;
       aiGameTenDrops: 'Ten Drops (random and puzzle modes)',
       customCartHeading: 'Run your own Cart', pushCart: 'Replace current Cart and run',
       pushCartHint: 'The device restarts after upload and falls back to its built-in Cart if loading fails.',
-      cartUrlLabel: 'Import from a Lexaloffle link', cartUrlPlaceholder: 'Paste https://www.lexaloffle.com/...p8.png',
+      cartUrlLabel: 'Import from a p8.xxx link', cartUrlPlaceholder: 'Paste https://www.xxxxxx.com/...p8.png',
       runCartUrl: 'Convert link and run', downloadingCartUrl: 'Downloading remote P8.PNG…',
       cartPasteLabel: 'Or paste a Cart / Lua source directly',
       cartPastePlaceholder: 'Paste a full .p8 text Cart or plain Lua source (for example AI-generated Cart code)…',
@@ -4707,7 +4707,28 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
       ? host : '';
   }
 
-  function baseUrl(host) { return `http://${host}`; }
+  // Device QR codes encode ?host=<lan-ip>&id=<device-id>: the page connects
+  // to that device directly instead of searching. When the page itself is
+  // HTTPS (or relay=1 is set), device API calls are proxied same-origin
+  // through /d/<host>/ by the LAN relay (web-studio/relay_3399.py), which
+  // avoids mixed content and Private Network Access blocks entirely.
+  const qrLink = (() => {
+    let url;
+    try { url = new URL(location.href); } catch (_) { return null; }
+    const host = normalizeHost(url.searchParams.get('host') || '');
+    if (!host) return null;
+    const id = String(url.searchParams.get('id') || '').trim().toUpperCase();
+    const relayParam = url.searchParams.get('relay');
+    const relay = relayParam === '0' ? false :
+      (relayParam === '1' || location.protocol === 'https:');
+    return { host, id: /^[0-9A-F]{4}$/.test(id) ? id : '', relay };
+  })();
+  let qrExpectedId = qrLink ? qrLink.id : '';
+
+  function baseUrl(host) {
+    if (qrLink?.relay) return `${location.origin}/d/${host}`;
+    return `http://${host}`;
+  }
 
   function discoveryCandidates(explicitHost = '') {
     const candidates = [];
@@ -4716,7 +4737,9 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
       if (normalized && !candidates.includes(baseUrl(normalized)))
         candidates.push(baseUrl(normalized));
     };
+    if (qrLink) add(qrLink.host);
     add(explicitHost);
+    if (qrLink) return candidates;
     // Served from a private-IPv4 HTTP page (device soft-AP or LAN host):
     // that origin is same-scheme and directly reachable, so probe it first.
     if (location.protocol === 'http:' && isPrivateIpHost(location.hostname)) {
@@ -4747,6 +4770,12 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
         error.code = 'INVALID_DEVICE';
         throw error;
       }
+      if (qrExpectedId && String(info.id).toUpperCase() !== qrExpectedId) {
+        const error = new Error('QR-linked device identity mismatch');
+        error.code = 'INVALID_DEVICE';
+        throw error;
+      }
+      qrExpectedId = '';
       return info;
     } finally {
       clearTimeout(timeout);
@@ -4958,6 +4987,12 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
       }));
     }
     renderKnownDevices();
+  }
+
+  async function startQrLinkedDevice() {
+    if (!qrLink || localDevicePreview) return;
+    showView('device');
+    await waitForDevice(30, qrLink.host, true);
   }
 
   function startLocalDevicePreview() {
@@ -6455,6 +6490,7 @@ mKCVZr6+g1yRpri/tZzGwLdpgQA7`.replace(/\s/g, '');
   showView('start');
   renderConnectionStatus();
   startLocalDevicePreview();
+  startQrLinkedDevice();
   document.getElementById('connect-host').onclick = async () => {
     const button = document.getElementById('connect-host');
     const host = normalizeHost(document.getElementById('device-address').value);
